@@ -95,9 +95,9 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1.8 }}
           className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Laboratoire d&apos;innovation personnel de Hicham Basr — 20+ ans à
-          l&apos;intersection du cinéma, de l&apos;intelligence artificielle et
-          du développement logiciel.
+          Consultant IA &amp; Automatisation · Prompt Engineer · Chef de Projet
+          Digital — 20+ ans à l&apos;intersection de l&apos;audiovisuel, du
+          développement logiciel et de l&apos;intelligence artificielle.
         </motion.p>
 
         <motion.div

@@ -29,6 +29,34 @@ const livePlatforms: LivePlatform[] = [
     url: "https://frontend-beige-rho-83.vercel.app",
   },
   {
+    name: "DroitSéjour",
+    category: "SaaS Guidance",
+    description:
+      "Plateforme SaaS guidant les utilisateurs dans leurs démarches de droit de séjour. Parcours structurés, automatisation des processus et UX orientée conformité pour réduire les frictions administratives.",
+    metrics: [
+      { icon: <Bot size={14} />, label: "Automatisation", value: "n8n" },
+      { icon: <Activity size={14} />, label: "Parcours guidés", value: "✓" },
+      { icon: <TrendingUp size={14} />, label: "Démarches simplifiées", value: "✓" },
+      { icon: <Clock size={14} />, label: "Architecture SaaS", value: "✓" },
+    ],
+    tags: ["Next.js", "SaaS", "n8n", "Automatisation", "Vercel"],
+    url: "https://droitsejour.vercel.app/",
+  },
+  {
+    name: "KS Chauffeur Privé",
+    category: "VTC / Transport privé",
+    description:
+      "Site web et solution de réservation en ligne pour un service de transport privé. Digitalisation complète d'une activité VTC : vitrine, booking, conversion et optimisation SEO local.",
+    metrics: [
+      { icon: <Activity size={14} />, label: "Réservation en ligne", value: "✓" },
+      { icon: <TrendingUp size={14} />, label: "SEO local", value: "✓" },
+      { icon: <Bot size={14} />, label: "Digitalisation", value: "✓" },
+      { icon: <Clock size={14} />, label: "Vitrine + booking", value: "✓" },
+    ],
+    tags: ["Next.js", "SEO", "Réservation", "Web", "Vercel"],
+    url: "https://www.kschauffureprive.fr/",
+  },
+  {
     name: "Météo & Data Science",
     category: "Data Science",
     description:
@@ -122,11 +150,12 @@ export default function Connected() {
               En production
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
-              Deux plateformes, déployées et vivantes.
+              Quatre plateformes, déployées et vivantes.
             </h2>
             <p className="text-lg text-gray-400 max-w-3xl leading-relaxed">
               Ce ne sont pas des maquettes. Ce sont des produits réels, hébergés
-              sur Vercel, qui tournent et servent des utilisateurs.
+              sur Vercel, qui tournent et servent des utilisateurs — de
+              l&apos;automobile au droit de séjour en passant par le transport privé.
             </p>
           </div>
         </SectionReveal>
@@ -145,7 +174,7 @@ export default function Connected() {
             <p className="text-sm text-gray-400 max-w-xl mx-auto">
               Un écosystème interconnecté — auth centralisée, observabilité,
               déploiement continu sur Vercel. De l&apos;automobile à la
-              météo, la même rigueur d&apos;ingénierie.
+              mobilité privée, la même rigueur d&apos;ingénierie.
             </p>
             <div className="flex items-center justify-center gap-2 mt-4 text-xs text-green-400">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />

@@ -13,33 +13,32 @@ const disciplines = [
   {
     icon: <Camera size={24} />,
     title: "Audiovisuel",
-    since: "Depuis 2003",
+    since: "Depuis 2010",
     description:
-      "Réalisation, montage et production de films, publicités, clips musicaux et interviews. Une histoire de 20+ ans à raconter des histoires à l'écran, avec le sens du cadre, du rythme et de la lumière.",
+      "Fondateur et directeur de Zak Prod : réalisation, montage et production de films, publicités, clips musicaux et documentaires. Direction artistique, production digitale et industrialisation de la production vidéo.",
   },
   {
     icon: <Code size={24} />,
     title: "Développement logiciel",
-    since: "Depuis 2008",
+    since: "Depuis 2002",
     description:
-      "Architecte full-stack : FastAPI, PostgreSQL, Next.js, TypeScript. Conception de SaaS, automatisations, pipelines data et plateformes web scalables déployées en production.",
+      "Des applications de gestion (MAMDA/MCMA) au design web (EURO.DK), jusqu'au SaaS moderne : FastAPI, PostgreSQL, Next.js, TypeScript. Plateformes web scalables déployées en production.",
   },
   {
     icon: <Brain size={24} />,
     title: "Intelligence artificielle",
-    since: "Depuis 2020",
+    since: "Depuis 2024",
     description:
-      "Prompt engineering avancé, RAG, fine-tuning, agents autonomes, génération vidéo & audio IA. Mise en production de pipelines IA générative appliqués au cinéma et à l'entreprise.",
+      "Consultant IA & automatisation : n8n, Python, FastAPI, Supabase, Airtable. Prompt engineering avancé, agents autonomes, orchestration de workflows IA pour les entreprises.",
   },
 ];
 
 const timeline = [
-  { year: "2003", title: "Débuts audiovisuels", description: "Caméra, montage, premier studio de production. Apprentissage du récit visuel et de la direction artistique." },
-  { year: "2008", title: "Logiciel & design graphique", description: "Conception d'identités, d'interfaces et de produits numériques. Premiers logiciels déployés pour des clients." },
-  { year: "2015", title: "ECU Master Lab", description: "Lancement d'une plateforme dédiée à l'analyse et la maîtrise du moteur électronique automobile." },
-  { year: "2020", title: "Pivot IA", description: "Intégration massive de l'IA générative dans les workflows créatifs et logiciels. Premiers agents autonomes." },
-  { year: "2023", title: "Film AI & Production IA", description: "Industrialisation de la production vidéo par IA : clips, publicités, podcasts génératifs, doublages multilingues." },
-  { year: "2026", title: "AI Innovation Lab", description: "Fusion finale : cinéma, IA et développement logiciel réunis en un seul laboratoire d'innovation." },
+  { year: "Avant 2002", title: "Développeur logiciels de gestion", description: "MAMDA / MCMA — applications de gestion pour le secteur de l'assurance. Fondations solides en logique métier et bases de données." },
+  { year: "2002", title: "Infographiste & Designer Web", description: "EURO.DK — conception d'identités visuelles, d'interfaces et de produits numériques. Design print & digital pour des clients institutionnels." },
+  { year: "2010", title: "Fondateur & Directeur Audiovisuel", description: "Zak Prod — réalisation, montage et production de films, publicités, clips et documentaires. Direction artistique et production digitale." },
+  { year: "2024", title: "Plateformes web & SaaS", description: "Création et développement de plateformes : ECU Master Lab, DroitSéjour, KS Chauffeur Privé. Architecture SaaS full-stack de bout en bout." },
+  { year: "Actuel", title: "Consultant IA & Automatisation", description: "n8n, Python, FastAPI, Supabase, Airtable. Prompt engineer, agents autonomes et chef de projet digital au service des entreprises." },
 ];
 
 function TimelineItem({ item, index }: { item: typeof timeline[0]; index: number }) {
@@ -139,7 +138,7 @@ export default function About() {
         <SectionReveal>
           <div className="mb-12">
             <span className="text-xs font-mono text-blue-400 tracking-[0.3em] uppercase mb-4 block">
-              20 ans, 6 chapitres
+              Plus de 20 ans, 5 chapitres
             </span>
             <h3 className="text-2xl font-bold text-white">Parcours</h3>
           </div>

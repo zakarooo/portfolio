@@ -22,25 +22,27 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hicham Basr — AI Innovation Lab",
+  title: "Hicham Basr — Consultant IA & Automatisation",
   description:
-    "Laboratoire d'innovation personnel de Hicham Basr — 20+ ans à l'intersection du cinéma, de l'intelligence artificielle et du développement logiciel.",
+    "Consultant IA & Automatisation, Prompt Engineer, Chef de Projet Digital — 20+ ans à l'intersection de l'audiovisuel, du développement logiciel et de l'intelligence artificielle.",
   keywords: [
     "Hicham Basr",
-    "AI Innovation Lab",
-    "Intelligence Artificielle",
-    "Cinéma",
-    "Développement Logiciel",
+    "Consultant IA",
+    "Automatisation",
+    "n8n",
+    "Prompt Engineering",
     "FastAPI",
     "Next.js",
-    "IA Générative",
-    "Production Vidéo",
+    "SaaS",
+    "Chef de Projet Digital",
+    "Intelligence Artificielle",
+    "Développement Logiciel",
     "Agents Autonomes",
   ],
   openGraph: {
-    title: "Hicham Basr — AI Innovation Lab",
+    title: "Hicham Basr — Consultant IA & Automatisation",
     description:
-      "J'imagine, développe et transforme des idées en plateformes d'intelligence artificielle, films et produits numériques.",
+      "J'imagine, développe et transforme des idées en plateformes d'intelligence artificielle, SaaS et produits numériques.",
     type: "website",
   },
 };
