@@ -1,6 +1,7 @@
 "use client";
 
 import SectionReveal from "@/components/ui/SectionReveal";
+import PreviewImage from "@/components/ui/PreviewImage";
 import { motion } from "motion/react";
 import { ExternalLink, Activity, Bot, TrendingUp, Clock } from "lucide-react";
 
@@ -70,6 +71,20 @@ const livePlatforms: LivePlatform[] = [
     tags: ["Next.js", "Python", "Pandas", "Data Viz", "Vercel"],
     url: "https://meteo-orpin.vercel.app/",
   },
+  {
+    name: "Immobilier Eco Report",
+    category: "Immobilier / Audit",
+    description:
+      "Plateforme de reporting et d'analyse pour l'immobilier éco-responsable. Diagnostics énergétiques, indicateurs clés et génération de rapports structurés pour la performance des bâtiments.",
+    metrics: [
+      { icon: <Activity size={14} />, label: "Diagnostics énergétiques", value: "✓" },
+      { icon: <TrendingUp size={14} />, label: "Indicateurs clés", value: "✓" },
+      { icon: <Bot size={14} />, label: "Génération de rapports", value: "✓" },
+      { icon: <Clock size={14} />, label: "Reporting", value: "✓" },
+    ],
+    tags: ["Next.js", "Reporting", "Data Viz", "Énergie", "Vercel"],
+    url: "https://immobilier-eco-report.vercel.app/",
+  },
 ];
 
 function LiveCard({ platform }: { platform: LivePlatform }) {
@@ -78,16 +93,11 @@ function LiveCard({ platform }: { platform: LivePlatform }) {
       whileHover={{ y: -4 }}
       className="bg-[#111111] border border-white/5 rounded-2xl overflow-hidden hover:border-green-500/20 transition-all duration-500 group"
     >
-      <div className="relative h-48 bg-gradient-to-br from-[#1a1a1a] to-[#0d0d0d] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-green-500/5" />
-        <div className="relative z-10 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 mx-auto group-hover:scale-110 transition-transform">
-            <span className="text-2xl font-bold text-white">{platform.name.charAt(0)}</span>
-          </div>
-          <span className="text-xs px-3 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
-            En production
-          </span>
-        </div>
+      <div className="relative h-48 overflow-hidden">
+        <PreviewImage url={platform.url} title={platform.name} className="absolute inset-0 h-full w-full" />
+        <span className="absolute bottom-3 left-3 text-xs px-3 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 backdrop-blur-md">
+          En production
+        </span>
       </div>
 
       <div className="p-6 md:p-8">
@@ -150,12 +160,13 @@ export default function Connected() {
               En production
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
-              Quatre plateformes, déployées et vivantes.
+              Cinq plateformes, déployées et vivantes.
             </h2>
             <p className="text-lg text-gray-400 max-w-3xl leading-relaxed">
               Ce ne sont pas des maquettes. Ce sont des produits réels, hébergés
               sur Vercel, qui tournent et servent des utilisateurs — de
-              l&apos;automobile au droit de séjour en passant par le transport privé.
+              l&apos;automobile au droit de séjour en passant par le transport privé
+              et l&apos;immobilier.
             </p>
           </div>
         </SectionReveal>
