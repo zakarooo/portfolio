@@ -27,7 +27,7 @@ const livePlatforms: LivePlatform[] = [
       { icon: <Clock size={14} />, label: "Temps moyen", value: "45s" },
     ],
     tags: ["Next.js", "FastAPI", "PostgreSQL", "IA Agent", "Vercel"],
-    url: "https://frontend-beige-rho-83.vercel.app",
+    url: "https://ecu-master-lab.vercel.app",
   },
   {
     name: "DroitSéjour",
