@@ -58,20 +58,6 @@ const livePlatforms: LivePlatform[] = [
     url: "https://www.kschauffureprive.fr/",
   },
   {
-    name: "Météo & Data Science",
-    category: "Data Science",
-    description:
-      "Application d'analyse de données météorologiques. Sélection géographique, plage de dates historiques, paramètres multiples et génération automatique de rapports d'analyse.",
-    metrics: [
-      { icon: <Activity size={14} />, label: "Analyse multi-paramètres", value: "✓" },
-      { icon: <TrendingUp size={14} />, label: "Données historiques", value: "Longues" },
-      { icon: <Bot size={14} />, label: "Génération de rapports", value: "✓" },
-      { icon: <Clock size={14} />, label: "Visualisations", value: "Data Viz" },
-    ],
-    tags: ["Next.js", "Python", "Pandas", "Data Viz", "Vercel"],
-    url: "https://meteo-orpin.vercel.app/",
-  },
-  {
     name: "Immobilier Eco Report",
     category: "Immobilier / Audit",
     description:
@@ -84,6 +70,20 @@ const livePlatforms: LivePlatform[] = [
     ],
     tags: ["Next.js", "Reporting", "Data Viz", "Énergie", "Vercel"],
     url: "https://immobilier-eco-report.vercel.app/",
+  },
+  {
+    name: "Météo & Data Science",
+    category: "Data Science",
+    description:
+      "Application d'analyse de données météorologiques. Sélection géographique, plage de dates historiques, paramètres multiples et génération automatique de rapports d'analyse.",
+    metrics: [
+      { icon: <Activity size={14} />, label: "Analyse multi-paramètres", value: "✓" },
+      { icon: <TrendingUp size={14} />, label: "Données historiques", value: "Longues" },
+      { icon: <Bot size={14} />, label: "Génération de rapports", value: "✓" },
+      { icon: <Clock size={14} />, label: "Visualisations", value: "Data Viz" },
+    ],
+    tags: ["Next.js", "Python", "Pandas", "Data Viz", "Vercel"],
+    url: "https://meteo-orpin.vercel.app/",
   },
 ];
 
