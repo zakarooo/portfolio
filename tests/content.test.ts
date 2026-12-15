@@ -45,9 +45,6 @@ describe("intégrité du contenu", () => {
     const files = [
       content.site.cvUrl,
       ...content.projects.flatMap((project) => (project.visual.src ? [project.visual.src] : [])),
-      content.audiovisualPage.film.video,
-      content.audiovisualPage.film.poster,
-      ...content.audiovisualPage.gallery.map((item) => item.src),
     ];
 
     for (const file of files) {
@@ -55,6 +52,23 @@ describe("intégrité du contenu", () => {
       expect(existsSync(absolute), `Fichier manquant : ${file}`).toBe(true);
       expect(statSync(absolute).size, `Fichier vide : ${file}`).toBeGreaterThan(1000);
     }
+  });
+
+  it("présente le reportage Résidence Le Métropolis avec son lecteur Google Drive", () => {
+    const { reportage, chapters, performance, technical } = content.audiovisualPage;
+    expect(reportage.title).toContain("Résidence Le Métropolis");
+    expect(reportage.title).toContain("Chessy");
+    expect(reportage.driveUrl).toBe(
+      "https://drive.google.com/file/d/1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg/view?usp=drive_link",
+    );
+    expect(reportage.embedUrl).toBe(
+      "https://drive.google.com/file/d/1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg/preview",
+    );
+    expect(reportage.constraint).toContain("1h30");
+    expect(chapters).toHaveLength(4);
+    expect(performance).toHaveLength(3);
+    expect(technical).toHaveLength(3);
+    expect(JSON.stringify(content.audiovisualPage)).not.toContain("student-up");
   });
 
   it("n’expose aucun numéro de téléphone ni secret dans le contenu du site", () => {

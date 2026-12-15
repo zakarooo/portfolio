@@ -1,5 +1,3 @@
-import type { GalleryItem } from "../types";
-
 export const audiovisualPage = {
   hero: {
     eyebrow: "Audiovisuel & création",
@@ -8,98 +6,100 @@ export const audiovisualPage = {
     intro:
       "Depuis mai 2010, je réalise et produis des contenus audiovisuels avec Zak Prod. Le cadre, la lumière, le rythme et la production sont devenus une seconde grammaire pour concevoir des produits numériques.",
   },
-  film: {
-    eyebrow: "Film promotionnel",
-    title: "Student Up — « Les maths deviennent une aventure »",
-    year: "2026",
-    format: "Vertical 9:16 · 54 s · 1080 × 1920",
-    roles: "Direction artistique, motion design, montage, voix et mix",
-    description:
-      "Film de lancement de Student Up conçu pour les réseaux sociaux : un hook sur la difficulté, une bascule vers l’univers cosmique du produit, puis une démonstration rythmée par la progression de l’élève. Images, voix off, musique, transitions et sound design sont assemblés dans un pipeline de production local.",
+  reportage: {
+    eyebrow: "Reportage terrain · Tournage & réalisation",
+    title: "Résidence Le Métropolis : l’habitat inclusif à Chessy",
+    format: "Reportage documentaire / Vidéo institutionnelle",
+    location: "Chessy — Résidence Le Métropolis",
+    constraint: "1h30 chrono sur le terrain",
+    roles: "Tournage, réalisation, cadrage et prise de son",
+    driveUrl:
+      "https://drive.google.com/file/d/1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg/view?usp=drive_link",
+    embedUrl:
+      "https://drive.google.com/file/d/1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg/preview",
+    description: [
+      "Reportage documentaire et vidéo institutionnelle consacrés à l’habitat inclusif à la résidence Le Métropolis, à Chessy. Le film donne la parole aux habitants et aux équipes qui les accompagnent au quotidien, et montre comment l’architecture, les espaces et la domotique rendent l’autonomie possible.",
+      "Réalisé sur le terrain en 1h30 chrono, le tournage enchaîne trois interviews distinctes — un résident, une auxiliaire de vie et la chargée de mission — intercalées avec des prises de vue d’illustration, sans perturber le quotidien des résidents ni les interventions d’urgence.",
+    ],
     context:
-      "Le film réutilise les assets réels du projet (interface, mascotte Milo, palette cosmic midnight) et une voix de synthèse française. Il illustre la même exigence que le produit : chaque plan sert le récit, aucun effet n’est là pour lui-même.",
+      "Un exercice d’agilité : repérage et installation express dans un lieu de vie occupé, plan de roulement optimisé, et ajustement permanent du cadre à la hauteur de vision des personnes en fauteuil roulant.",
     credit:
-      "Production : Basr Hicham / Student Up · Pipeline motion & montage : scripts Python et FFmpeg · Voix : synthèse SAPI fr-FR.",
-    video: "/media/student-up/student-up-promo.mp4",
-    poster: "/media/student-up/05-final.webp",
-    cta: { label: "Voir la fiche Student Up", href: "/projets/student-up" },
+      "Production : Basr Hicham · Tournage, réalisation, cadrage et prise de son sur le terrain.",
+    playerNote:
+      "La vidéo est hébergée sur Google Drive. Si le lecteur ne s’affiche pas, ouvrez-la directement dans Google Drive.",
+    cta: {
+      label: "Ouvrir la vidéo sur Google Drive",
+      href: "https://drive.google.com/file/d/1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg/view?usp=drive_link",
+    },
   },
-  galleryTitle: {
-    eyebrow: "Galerie",
-    title: "Images du film.",
-    note: "Cinq arrêts sur image extraits du film promotionnel Student Up. Aucune image générée n’est présentée comme une capture du produit.",
+  chaptersTitle: {
+    eyebrow: "Déroulé du reportage",
+    title: "Quatre chapitres, un seul passage.",
+    note:
+      "Construit pour capter l’essentiel sans prise multiple inutile : une accroche, une démonstration, des témoignages et une ouverture.",
   },
-  gallery: [
-    {
-      src: "/media/student-up/01-hook.webp",
-      alt: "Ouverture cosmique du film Student Up avec le texte « Et si apprendre devenait une aventure ? »",
-      caption: "01 — Hook : « Et si apprendre devenait une aventure ? »",
-      width: 720,
-      height: 1280,
-    },
-    {
-      src: "/media/student-up/02-interface.webp",
-      alt: "Séquence du film montrant la carte de l’interface Student Up",
-      caption: "02 — L’interface produit mise en scène",
-      width: 720,
-      height: 1280,
-    },
-    {
-      src: "/media/student-up/03-milo.webp",
-      alt: "Milo, le renard mascotte de Student Up, dans une séquence du film",
-      caption: "03 — Milo, le compagnon d’apprentissage",
-      width: 720,
-      height: 1280,
-    },
-    {
-      src: "/media/student-up/04-progression.webp",
-      alt: "Séquence de progression et de montée de niveau dans le film Student Up",
-      caption: "04 — Progression et récompense",
-      width: 720,
-      height: 1280,
-    },
-    {
-      src: "/media/student-up/05-final.webp",
-      alt: "Carton final du film Student Up avec la signature « Apprendre. Comprendre. Progresser. »",
-      caption: "05 — Signature finale",
-      width: 720,
-      height: 1280,
-    },
-  ] satisfies GalleryItem[],
-  craftsTitle: {
-    eyebrow: "Savoir-faire",
-    title: "Ce que la caméra m’a appris à tenir.",
-  },
-  crafts: [
+  chapters: [
     {
       number: "01",
-      title: "Réalisation & direction de projet",
-      text: "Porté par une intention, un récit et des contraintes de production. De la conception à la livraison finale.",
+      title: "Accroche visuelle & architecture",
+      text: "Arrivée à la résidence Le Métropolis, livrée à l’été 2024, et ouverture automatique des accès.",
     },
     {
       number: "02",
-      title: "Prise de vue, cadrage & composition",
-      text: "Choisir ce qui entre dans le cadre — et surtout ce qui en sort. Hiérarchiser l’information en un regard.",
+      title: "Démonstration domotique",
+      text: "Immersion dans les 11 logements PMR et présentation des équipements technologiques d’autonomie : portes automatiques à détection, appel d’ascenseur sur smartphone, mobilier et lavabos à hauteur variable, passages optimisés entre la chambre et la salle de bain.",
     },
     {
       number: "03",
-      title: "Lumière & direction artistique",
-      text: "Révéler la matière, créer l’ambiance et guider l’attention sans surcharger l’image.",
+      title: "Témoignages & humain",
+      text: "Interview du résident Emmanuel sur sa sécurité et sa liberté au quotidien, suivie de l’intervention d’une auxiliaire de vie Destia sur le soutien 24h/24.",
     },
     {
       number: "04",
-      title: "Montage & rythme",
-      text: "Ordonner les séquences, couper ce qui ne sert pas, construire une progression lisible.",
+      title: "Ouverture & bilan",
+      text: "Intervention de la chargée de mission : stratégie logement / santé et projets communautaires 2025 — jardin partagé, alimentation, sport adapté.",
+    },
+  ],
+  performanceTitle: {
+    eyebrow: "Performance production",
+    title: "Agilité terrain sous contrainte de temps.",
+  },
+  performance: [
+    {
+      number: "01",
+      title: "Repérage et installation express",
+      text: "Prise de repères immédiate dans un lieu de vie occupé afin d’installer le matériel sans perturber le quotidien des résidents ni les interventions d’urgence.",
     },
     {
-      number: "05",
-      title: "Postproduction & motion design",
-      text: "Étalonnage, habillage graphique, mouvement et sound design au service du message.",
+      number: "02",
+      title: "Plan de roulement optimisé",
+      text: "Conduite et captation de trois interviews distinctes — un résident, une auxiliaire de vie et la chargée de mission — intercalées avec les prises de vue d’illustration, en un temps record.",
     },
     {
-      number: "06",
-      title: "Direction de production",
-      text: "Budget, délais, dépendances, équipe : transformer une idée en livrable dans les temps.",
+      number: "03",
+      title: "Réactivité et gestion des priorités",
+      text: "Identifier instantanément les angles visuels clés pour capter l’essentiel du sujet sans prise multiple inutile.",
+    },
+  ],
+  technicalTitle: {
+    eyebrow: "Compétences techniques & choix de réalisation",
+    title: "Un cadre pensé pour les personnes, pas pour la caméra.",
+  },
+  technical: [
+    {
+      number: "01",
+      title: "Cadrage adapté & hauteur de vue",
+      text: "Ajustement permanent de la caméra à la hauteur de vision des personnes en fauteuil roulant, pour offrir un point de vue immersif et respectueux.",
+    },
+    {
+      number: "02",
+      title: "Valorisation visuelle de l’ergonomie",
+      text: "Mise en valeur des dispositifs domotiques : portes automatiques à détection, appel d’ascenseur sur application smartphone, mobilier et lavabos à hauteur variable, passages optimisés entre chambre et salle de bain.",
+    },
+    {
+      number: "03",
+      title: "Prise de son & captation sur le vif",
+      text: "Captation audio et vidéo discrète et bienveillante en milieu privatif, restituant la spontanéité des échanges entre les habitants et l’équipe d’auxiliaires de vie Destia, présente 24h/24.",
     },
   ],
   bridge: {

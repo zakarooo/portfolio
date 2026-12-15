@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Check,
   Download,
+  Play,
 } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/BrandIcons";
 import { content } from "@/content";
@@ -384,35 +385,64 @@ function FeaturedProjectsSection() {
 
 function AudiovisualTeaser() {
   const teaser = home.audiovisualTeaser;
+  const { visual } = teaser;
 
   return (
     <section className="relative overflow-hidden border-y border-white/[0.07] bg-night-2">
       <div className="container-page grid items-center gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-8">
         <Reveal className="order-2 lg:order-1 lg:col-span-5">
-          <div className="relative mx-auto h-[460px] w-full max-w-[420px] sm:h-[520px]">
+          <div className="relative mx-auto w-full max-w-[460px]">
             <div
-              className="absolute left-0 top-0 h-[78%] w-[56%] overflow-hidden rounded-[1.25rem] border border-white/10 bg-panel shadow-2xl"
+              className="absolute -inset-4 rounded-[2rem] border border-white/[0.06]"
               aria-hidden="true"
-            >
-              <Image
-                src="/media/student-up/02-interface.webp"
-                alt=""
-                fill
-                sizes="240px"
-                className="object-cover"
+            />
+            <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#070d1a] p-6 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)] md:p-8">
+              <div className="bg-blueprint absolute inset-0 opacity-70" aria-hidden="true" />
+              <div
+                className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan/10 blur-3xl"
+                aria-hidden="true"
               />
-            </div>
-            <div className="absolute bottom-0 right-0 h-[70%] w-[52%] overflow-hidden rounded-[1.25rem] border border-white/15 bg-panel shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
-              <Image
-                src="/media/student-up/03-milo.webp"
-                alt="Milo, le renard mascotte du film promotionnel Student Up"
-                fill
-                sizes="240px"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute bottom-[12%] left-0 rounded-full border border-white/10 bg-night/90 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-mist backdrop-blur-md">
-              Film Student Up · 9:16 · 54 s
+              <div className="relative flex items-center justify-between gap-3">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-cyan">
+                  {visual.code}
+                </span>
+                <span className="rounded-full border border-mint/25 bg-mint/[0.07] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-mint">
+                  {visual.badge}
+                </span>
+              </div>
+
+              <div className="relative mt-16 md:mt-20">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist-dim">
+                  {visual.overline}
+                </span>
+                <p className="mt-3 text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[0.95] tracking-[-0.055em] text-white">
+                  {visual.title}
+                </p>
+                <p className="mt-2 font-serif text-[clamp(1.7rem,3.4vw,2.4rem)] italic leading-[1.05] text-cyan">
+                  {visual.accent}
+                </p>
+              </div>
+
+              <div className="relative mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10">
+                {visual.stats.map((stat) => (
+                  <div key={stat.label} className="bg-[#070d1a]/95 px-3 py-3.5">
+                    <p className="text-xl font-medium leading-none tracking-[-0.035em] text-white md:text-2xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1.5 text-[10px] leading-snug text-mist-dim">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="relative mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4 font-mono text-[9px] uppercase tracking-[0.16em] text-mist-dim">
+                <span>Tournage · Réalisation · Prise de son</span>
+                <span className="inline-flex items-center gap-2 text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cyan text-ink">
+                    <Play size={11} fill="currentColor" aria-hidden="true" />
+                  </span>
+                  Vidéo
+                </span>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -425,13 +455,11 @@ function AudiovisualTeaser() {
           <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-mist">{teaser.text}</p>
 
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mist-dim">
-            <span>Réalisation</span>
+            <span>Reportage terrain</span>
             <span className="text-white/20">/</span>
-            <span>Direction artistique</span>
+            <span>Habitat inclusif</span>
             <span className="text-white/20">/</span>
-            <span>Montage</span>
-            <span className="text-white/20">/</span>
-            <span>Production</span>
+            <span>Chessy</span>
           </div>
 
           <div className="mt-8">

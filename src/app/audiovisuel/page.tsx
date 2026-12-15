@@ -1,24 +1,47 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Clapperboard, Film, Play, Volume2 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clapperboard,
+  ExternalLink,
+  Film,
+} from "lucide-react";
 import { content } from "@/content";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/ui/CtaBand";
+import DriveVideo from "@/components/audiovisual/DriveVideo";
 
 const { audiovisualPage } = content;
 
 export const metadata: Metadata = {
   title: "Audiovisuel & création — Réalisation, image, production",
   description:
-    "Volet audiovisuel de Basr Hicham : réalisateur et directeur de production avec Zak Prod depuis 2010. Film promotionnel Student Up, galerie d’images, savoir-faire en cadrage, lumière, montage et postproduction.",
+    "Volet audiovisuel de Basr Hicham : réalisateur et directeur de production avec Zak Prod depuis 2010. Reportage terrain à la résidence Le Métropolis (Chessy) sur l’habitat inclusif, tourné et réalisé en 1h30 chrono.",
   alternates: { canonical: "/audiovisuel" },
 };
 
 export default function AudiovisualPage() {
-  const { film, gallery, crafts, bridge, archive } = audiovisualPage;
+  const {
+    reportage,
+    chaptersTitle,
+    chapters,
+    performanceTitle,
+    performance,
+    technicalTitle,
+    technical,
+    bridge,
+    archive,
+  } = audiovisualPage;
+
+  const facts = [
+    { label: "Format", value: reportage.format, wide: true },
+    { label: "Lieu", value: reportage.location, wide: false },
+    { label: "Contrainte terrain", value: reportage.constraint, wide: false },
+    { label: "Rôles", value: reportage.roles, wide: true },
+  ];
 
   return (
     <>
@@ -54,77 +77,95 @@ export default function AudiovisualPage() {
 
       <section className="relative overflow-hidden border-b border-white/[0.07] bg-night-2">
         <div className="container-page py-20 md:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <Reveal className="lg:col-span-5">
-              <div className="relative mx-auto w-full max-w-[340px]">
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+            <Reveal className="lg:col-span-7">
+              <div className="relative">
                 <div
-                  className="absolute -inset-6 rounded-[2rem] border border-white/[0.07]"
+                  className="absolute -inset-5 hidden rounded-[2rem] border border-white/[0.06] xl:block"
                   aria-hidden="true"
                 />
-                <div
-                  className="absolute -inset-12 hidden rounded-[2.5rem] border border-dashed border-white/[0.05] md:block"
-                  aria-hidden="true"
-                />
-                <div className="relative overflow-hidden rounded-[1.6rem] border border-white/15 bg-black p-1.5 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)]">
-                  <video
-                    className="aspect-[9/16] w-full rounded-[1.2rem] bg-black object-cover"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={film.poster}
-                    width={720}
-                    height={1280}
-                    aria-label="Film promotionnel vertical Student Up"
-                  >
-                    <source src={film.video} type="video/mp4" />
-                    Votre navigateur ne prend pas en charge la lecture vidéo. Le film est disponible au format MP4.
-                  </video>
+                <div className="relative overflow-hidden rounded-[1.4rem] border border-white/12 bg-black shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)]">
+                  <div className="flex h-10 items-center gap-3 border-b border-white/[0.07] bg-panel-2 px-4">
+                    <span className="flex gap-1.5" aria-hidden="true">
+                      <span className="h-2 w-2 rounded-full bg-white/15" />
+                      <span className="h-2 w-2 rounded-full bg-white/15" />
+                      <span className="h-2 w-2 rounded-full bg-cyan/60" />
+                    </span>
+                    <span className="mx-auto flex h-6 max-w-[70%] items-center gap-2 truncate rounded-md border border-white/[0.06] bg-night/60 px-3 font-mono text-[10px] text-mist-dim">
+                      <ExternalLink size={10} aria-hidden="true" />
+                      Google Drive · Reportage Le Métropolis
+                    </span>
+                    <span className="w-8" aria-hidden="true" />
+                  </div>
+                  <DriveVideo
+                    embedUrl={reportage.embedUrl}
+                    title={reportage.title}
+                    eyebrow="Reportage terrain · Chessy"
+                    headline="Le Métropolis"
+                    accent="L’habitat inclusif à Chessy."
+                    badge="1h30 chrono"
+                    meta="3 interviews · 11 logements PMR"
+                  />
                 </div>
-                <div className="mt-4 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-[0.16em] text-mist-dim">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Play size={11} aria-hidden="true" /> Lecture avec son
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Volume2 size={11} aria-hidden="true" /> 54 secondes
+
+                <p className="mt-3 max-w-2xl text-xs leading-relaxed text-mist-dim">
+                  {reportage.playerNote}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <a
+                    href={reportage.cta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    {reportage.cta.label}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mist-dim">
+                    <Film size={13} aria-hidden="true" />
+                    Tournage & réalisation terrain
                   </span>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
-              <span className="eyebrow">{film.eyebrow}</span>
-              <h2 className="mt-5 max-w-2xl text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.04] tracking-[-0.045em] text-white">
-                {film.title}
+            <Reveal delay={120} className="lg:col-span-5">
+              <span className="eyebrow">{reportage.eyebrow}</span>
+              <h2 className="mt-5 max-w-xl text-[clamp(2rem,3.8vw,3.15rem)] font-medium leading-[1.04] tracking-[-0.045em] text-white">
+                {reportage.title}
               </h2>
 
-              <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
-                <div className="bg-panel p-4">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist-dim">Année</dt>
-                  <dd className="mt-1.5 text-sm text-white">{film.year}</dd>
-                </div>
-                <div className="bg-panel p-4">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist-dim">Format</dt>
-                  <dd className="mt-1.5 text-sm leading-snug text-white">{film.format}</dd>
-                </div>
-                <div className="col-span-2 bg-panel p-4 sm:col-span-1">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist-dim">Rôles</dt>
-                  <dd className="mt-1.5 text-sm leading-snug text-white">{film.roles}</dd>
-                </div>
+              <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
+                {facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className={`bg-panel p-4 ${fact.wide ? "col-span-2" : ""}`}
+                  >
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-mist-dim">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-1.5 text-sm leading-snug text-white">{fact.value}</dd>
+                  </div>
+                ))}
               </dl>
 
               <div className="prose-editorial mt-7 max-w-2xl">
-                <p>{film.description}</p>
-                <p>{film.context}</p>
+                {reportage.description.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
 
-              <p className="mt-6 border-l border-white/15 pl-4 text-xs leading-relaxed text-mist-dim">
-                {film.credit}
-              </p>
+              <div className="mt-6 rounded-2xl border border-cyan/20 bg-cyan/[0.045] p-5">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-cyan">
+                  Parti pris de réalisation
+                </span>
+                <p className="mt-2 text-sm leading-relaxed text-white/85">{reportage.context}</p>
+              </div>
 
-              <Link href={film.cta.href} className="btn btn-ghost mt-8">
-                {film.cta.label}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
+              <p className="mt-5 border-l border-white/15 pl-4 text-xs leading-relaxed text-mist-dim">
+                {reportage.credit}
+              </p>
             </Reveal>
           </div>
         </div>
@@ -139,33 +180,35 @@ export default function AudiovisualPage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
               <SectionHeading
-                eyebrow={audiovisualPage.galleryTitle.eyebrow}
-                title={audiovisualPage.galleryTitle.title}
+                eyebrow={chaptersTitle.eyebrow}
+                title={chaptersTitle.title}
                 light
               />
             </Reveal>
             <Reveal delay={100}>
               <p className="max-w-sm text-sm leading-relaxed text-[#4c586c] md:text-right">
-                {audiovisualPage.galleryTitle.note}
+                {chaptersTitle.note}
               </p>
             </Reveal>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
-            {gallery.map((item, index) => (
-              <Reveal key={item.src} delay={index * 70}>
-                <figure className="group">
-                  <div className="relative aspect-[9/16] overflow-hidden rounded-[1.1rem] border border-ink/10 bg-night shadow-[0_24px_45px_-30px_rgba(8,11,18,0.65)]">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {chapters.map((chapter, index) => (
+              <Reveal key={chapter.number} delay={(index % 2) * 80}>
+                <article className="card-paper flex h-full flex-col p-7 md:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-serif text-[2.6rem] italic leading-none text-[#0a6c78]">
+                      {chapter.number}
+                    </span>
+                    <span className="rounded-full border border-ink/10 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#5a667a]">
+                      Chapitre {Number(chapter.number)} / 4
+                    </span>
                   </div>
-                  <figcaption className="mt-3 text-[12px] leading-snug text-[#465267]">{item.caption}</figcaption>
-                </figure>
+                  <h3 className="mt-6 text-[1.5rem] font-medium leading-tight tracking-[-0.035em] text-ink">
+                    {chapter.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#465267]">{chapter.text}</p>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -176,23 +219,39 @@ export default function AudiovisualPage() {
         <div className="bg-glow-soft pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container-page relative">
           <Reveal>
-            <SectionHeading
-              eyebrow={audiovisualPage.craftsTitle.eyebrow}
-              title={audiovisualPage.craftsTitle.title}
-            />
+            <SectionHeading eyebrow={performanceTitle.eyebrow} title={performanceTitle.title} />
           </Reveal>
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
-            {crafts.map((craft, index) => (
-              <Reveal key={craft.number} delay={(index % 3) * 80} className="bg-panel p-7 md:p-8">
+          <div className="mt-10 grid gap-px overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/10 md:grid-cols-3">
+            {performance.map((item, index) => (
+              <Reveal key={item.number} delay={index * 80} className="bg-panel p-7 md:p-8">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-serif text-2xl italic text-cyan">{craft.number}</span>
+                  <span className="font-serif text-2xl italic text-cyan">{item.number}</span>
+                  <Clapperboard size={16} className="text-mist-dim" aria-hidden="true" />
+                </div>
+                <h3 className="mt-6 text-[1.35rem] font-medium leading-tight tracking-[-0.03em] text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-mist">{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-16 md:mt-20">
+            <SectionHeading eyebrow={technicalTitle.eyebrow} title={technicalTitle.title} />
+          </Reveal>
+
+          <div className="mt-10 grid gap-px overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/10 md:grid-cols-3">
+            {technical.map((item, index) => (
+              <Reveal key={item.number} delay={index * 80} className="bg-panel p-7 md:p-8">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-serif text-2xl italic text-cyan">{item.number}</span>
                   <Film size={16} className="text-mist-dim" aria-hidden="true" />
                 </div>
                 <h3 className="mt-6 text-[1.35rem] font-medium leading-tight tracking-[-0.03em] text-white">
-                  {craft.title}
+                  {item.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-mist">{craft.text}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-mist">{item.text}</p>
               </Reveal>
             ))}
           </div>
@@ -252,7 +311,7 @@ export default function AudiovisualPage() {
         eyebrow="Image & produit"
         title="Le récit au service"
         accent="de l’usage."
-        text="Un film, une interface ou un agent IA réussissent lorsqu’ils rendent l’essentiel évident. Parlons de votre prochain projet."
+        text="Un reportage, une interface ou un agent IA réussissent lorsqu’ils rendent l’essentiel évident. Parlons de votre prochain projet."
         primary={{ label: "Me contacter", href: "/contact" }}
         secondary={{ label: "Voir les projets", href: "/projets" }}
       />

@@ -58,7 +58,7 @@ Sans clé Resend, le formulaire valide les champs et propose un message préremp
 | `/competences` | 7 domaines avec exemples de projets + stack transverse |
 | `/projets` | Liste filtrable par statut : production / démonstrateurs / prototypes |
 | `/projets/[slug]` | 7 fiches détaillées : contexte, solution, architecture, défis, résultats, limites, liens |
-| `/audiovisuel` | Film promotionnel Student Up (9:16, 54 s), galerie de 5 images, savoir-faire, passerelle image → produit |
+| `/audiovisuel` | Reportage terrain « Résidence Le Métropolis : l’habitat inclusif à Chessy » (lecteur Google Drive, 1h30 chrono), déroulé en 4 chapitres, performance & compétences terrain, passerelle image → produit |
 | `/methode` | 8 étapes (livrables + preuves) et 4 règles de gouvernance des agents |
 | `/contact` | Coordonnées validées, CV, formulaire avec repli e-mail |
 | `/sitemap.xml`, `/robots.txt`, `/og-image.png` | SEO et partage |
@@ -81,7 +81,6 @@ src/
 public/
 ├── cv/                   # CV v5 (PDF)
 ├── images/projects/      # Captures WebP des projets
-├── media/student-up/     # Film compressé + 5 arrêts sur image
 ├── icon.svg, og-image.png
 docs/                     # Audit, stratégie, design, contenus, tests, déploiement
 tests/                    # Tests Vitest (contact, intégrité du contenu)

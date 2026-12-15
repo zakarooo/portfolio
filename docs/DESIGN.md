@@ -137,8 +137,7 @@ Vérifié sur 1440×900 et 390×844 : `scrollWidth === clientWidth` sur toutes l
 |---|---|---|---|
 | Captures Student Up, DroitSéjour, Immobilier Éco-Report | Sites publics du propriétaire | PNG 1440×1000 → WebP qualité 84 | Dates et URLs indiquées dans les fiches |
 | Capture MIHOB | Export statique local `out/` du dépôt `mihob` | PNG → WebP | Mention « interface de démonstration, données fictives » |
-| Film Student Up | `student up/output/student-up-promo-vertical.mp4` | Transcodage 720×1280 H.264/AAC, 2,2 Mo | Page Audiovisuel + fiche Student Up |
-| Arrêts sur image | Extraits du film à 4s, 14s, 31s, 39s, 49s | JPEG → WebP 720×1280 | Légendés « images du film » |
+| Reportage Résidence Le Métropolis | Fichier Google Drive fourni par le propriétaire (`1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg`) | Façade click-to-play `DriveVideo` + iframe de prévisualisation Google Drive après clic | Page Audiovisuel et aperçu accueil ; la vidéo reste hébergée sur Google Drive |
 | Polices Geist | Déjà présentes dans le dépôt | Conservées | Licence SIL OFL |
 | Instrument Serif | Google Fonts (dépôt officiel) | Auto-hébergée, licence `InstrumentSerif-OFL.txt` incluse | SIL OFL |
 | CV PDF | CV v5 du propriétaire | Copié sans modification | Téléchargeable depuis le site |

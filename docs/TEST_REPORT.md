@@ -12,13 +12,13 @@
 |---|---|---|
 | TypeScript (`npm run typecheck`) | ✅ 0 erreur | `tsc --noEmit` |
 | ESLint (`npm run lint`) | ✅ 0 erreur, 0 avertissement | `next lint` |
-| Tests unitaires (`npm test`) | ✅ 18/18 | 2 fichiers : contact (11), contenu (7) |
+| Tests unitaires (`npm test`) | ✅ 19/19 | 2 fichiers : contact (11), contenu (8) |
 | Build production (`npm run build`) | ✅ succès | 20 pages/ressources générées, 7 fiches projets SSG |
 | Tests API contact | ✅ conformes | 400, 413, 422, 429, 503 avec repli, 405 |
 | Navigation desktop | ✅ 9 pages + 4 fiches contrôlées | HTTP 200, 1 seul `h1`, aucun débordement horizontal |
 | Navigation mobile (390×844) | ✅ 8 pages | Aucun débordement horizontal |
 | Liens internes | ✅ 29/29 valides | Aucun lien cassé |
-| Images et médias | ✅ tous chargés | 0 image cassée, vidéo 54 s / 720×1280 lisible |
+| Images et médias | ✅ tous chargés | 0 image cassée ; façade du reportage Le Métropolis affichée, iframe Google Drive chargé après clic |
 | Accessibilité automatisée (axe-core, WCAG A/AA) | ✅ 0 violation | 10 pages testées après corrections |
 | SEO technique | ✅ complet | Titres, descriptions, canonical, OG, JSON-LD, sitemap, robots |
 | En-têtes de sécurité | ✅ actifs | CSP, HSTS, nosniff, DENY, Referrer-Policy, Permissions-Policy |
@@ -50,12 +50,12 @@ Extrait de la table de routes :
 
 | Route | Type | Taille | First Load JS |
 |---|---|---|---|
-| `/` | Statique | 615 B | 102 kB |
+| `/` | Statique | 612 B | 102 kB |
 | `/a-propos` | Statique | 603 B | 97,1 kB |
 | `/competences` | Statique | 603 B | 97,1 kB |
 | `/projets` | Statique | 3,33 kB | 105 kB |
-| `/projets/[slug]` (×7) | SSG | 615 B | 102 kB |
-| `/audiovisuel` | Statique | 615 B | 102 kB |
+| `/projets/[slug]` (×7) | SSG | 612 B | 102 kB |
+| `/audiovisuel` | Statique | 1,83 kB | 98,3 kB |
 | `/methode` | Statique | 603 B | 97,1 kB |
 | `/contact` | Statique | 4,30 kB | 91,6 kB |
 | `/api/contact` | Dynamique | — | — |
@@ -68,7 +68,7 @@ JS partagé : **87,3 kB**. Aucune dépendance 3D, GSAP, Lenis, Motion ou EmailJS
 
 ## 3. Tests unitaires (Vitest)
 
-Commande : `npm test` — **2 fichiers, 18 tests, 18 réussis**.
+Commande : `npm test` — **2 fichiers, 19 tests, 19 réussis**.
 
 ### `tests/contact.test.ts` — 11 tests
 - accepte et normalise un message valide (e-mail en minuscules, champs trimmés) ;
@@ -83,12 +83,13 @@ Commande : `npm test` — **2 fichiers, 18 tests, 18 réussis**.
 - construit un lien `mailto:` prérempli, encodé, avec organisme ;
 - utilise l’adresse de destination fournie.
 
-### `tests/content.test.ts` — 7 tests
+### `tests/content.test.ts` — 8 tests
 - 7 projets aux slugs uniques ;
 - chaque projet possède un statut valide, une maturité, des limites, ≥ 3 métriques, ≥ 3 couches d’architecture ;
 - répartition exacte : 2 productions, 2 démonstrateurs, 3 prototypes ;
 - UXELLO contient un avertissement d’absence d’affiliation avec VINCI Energies et Uxello ;
-- tous les médias référencés (CV, captures, vidéo, poster, 5 images) existent dans `public/` et ne sont pas vides ;
+- tous les médias locaux référencés (CV, captures projets) existent dans `public/` et ne sont pas vides ;
+- le reportage Résidence Le Métropolis pointe vers le bon fichier Google Drive (vue et lecteur intégré), affiche la contrainte 1h30, comporte 4 chapitres, 3 blocs performance et 3 blocs techniques, et plus aucune référence Student Up dans la section audiovisuelle ;
 - aucun numéro de téléphone, aucune chaîne de connexion PostgreSQL, aucune clé `sk-…` ou `npg_…` dans le contenu du site ;
 - aucune métrique marketing non vérifiée d’ECU Master Lab (« 98 % », « 10K », « 45 s ») dans ses métriques.
 
@@ -130,7 +131,10 @@ Route : `POST /api/contact` (`runtime = nodejs`, dynamique).
 | Menu mobile — ouverture | `aria-expanded="true"`, `body overflow: hidden`, 10 liens visibles |
 | Menu mobile — touche Échap | `aria-expanded="false"`, scroll restauré |
 | Menu mobile — clic sur « Projets » | navigation vers `/projets`, scroll restauré |
-| Vidéo Audiovisuel | `duration = 54 s`, 720×1280, poster chargé, contrôles actifs |
+| Reportage Audiovisuel — avant clic | façade click-to-play affichée, aucun iframe Google Drive chargé |
+| Reportage Audiovisuel — clic sur « Lancer la vidéo » | iframe chargé vers `https://drive.google.com/file/d/1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg/preview`, titre accessible « Reportage — Résidence Le Métropolis : l’habitat inclusif à Chessy » |
+| Reportage Audiovisuel — contenu | titre, 4 chapitres, performance production, compétences techniques, aucun ancien média Student Up |
+| Accès Google Drive en anonyme | ⚠️ le fichier renvoie actuellement la page de connexion Google (401) : partage « Tout le monde peut voir » à activer pour la lecture publique |
 | Formulaire — envoi réel sans fournisseur | affiche l’alerte et le bouton « Ouvrir dans mon logiciel de messagerie » avec lien `mailto:` prérempli (sujet, corps, expéditeur) |
 | Formulaire — réponse 200 simulée | affiche « Message transmis. » et le bouton « Envoyer un autre message » |
 | Liens internes (8 pages + ancres) | 29 liens uniques vérifiés, 0 cassé |
@@ -194,14 +198,14 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains
 
 | Page | Ressources | Poids transféré | DCL | Load |
 |---|---:|---:|---:|---:|
-| `/` desktop | 26 | 418 Ko | 727 ms | 728 ms |
-| `/projets/student-up` desktop | 24 | 137 Ko | 85 ms | 140 ms |
-| `/contact` desktop | 22 | 78 Ko | 64 ms | 96 ms |
-| `/` mobile | 24 | 393 Ko | 391 ms | 391 ms |
-| `/projets/student-up` mobile | 23 | 112 Ko | 69 ms | 114 ms |
-| `/contact` mobile | 22 | 78 Ko | 27 ms | 52 ms |
+| `/` desktop | 27 | 420 Ko | 431 ms | 439 ms |
+| `/projets/student-up` desktop | 25 | 138 Ko | 67 ms | 116 ms |
+| `/contact` desktop | 23 | 79 Ko | 60 ms | 101 ms |
+| `/` mobile | 25 | 395 Ko | 370 ms | 377 ms |
+| `/projets/student-up` mobile | 24 | 113 Ko | 60 ms | 99 ms |
+| `/contact` mobile | 23 | 79 Ko | 49 ms | 67 ms |
 
-- Images servies en AVIF/WebP par `next/image`, captures sources en WebP ≤ 70 Ko, cadre du film 720×1280 de 2,18 Mo chargé uniquement sur `/audiovisuel` (`preload="metadata"`).
+- Images servies en AVIF/WebP par `next/image`, captures sources en WebP ≤ 70 Ko. Le reportage Le Métropolis reste hébergé sur Google Drive : la page `/audiovisuel` n’embarque aucun fichier vidéo local et ne charge l’iframe Drive qu’après clic explicite.
 - Polices locales, aucune requête tierce à l’exécution.
 - Site entièrement prérendu (sauf route API), donc TTFB dépendant uniquement de l’hébergement statique/Vercel.
 
@@ -213,7 +217,7 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains
 2. **Lighthouse :** l’exécution locale de Lighthouse 13.4 a échoué sur la trace de navigation (`NO_NAVSTART`) avec le Chromium disponible ; les catégories accessibilité/best-practices/SEO étaient à 100 mais la performance n’a pas pu être mesurée. Les métriques de poids, bundle et temps locaux du § 8 sont fournies à titre indicatif ; un audit Lighthouse sur preview déployée est recommandé.
 3. **LinkedIn :** le profil `linkedin.com/in/basr-hicham` provient du CV v5 ; LinkedIn répond 405 aux requêtes HEAD automatisées, donc le contenu du profil n’a pas été inspecté.
 4. **Sources déclaratives :** UXELLO repose uniquement sur le CV v5 ; certaines métriques Student Up (71 128 lignes, 201 fichiers) sont celles de l’étude de cas publique et diffèrent légèrement du relevé local du 15/12.
-5. **Contenus non disponibles :** pas de photo professionnelle, pas d’archives audiovisuelles historiques dans le corpus ; ils ne sont pas simulés.
+5. **Contenus non disponibles :** pas de photo professionnelle, pas d’archives audiovisuelles historiques dans le corpus ; ils ne sont pas simulés. Le reportage Le Métropolis pointe vers un fichier Google Drive non accessible anonymement au moment du test (page de connexion Google) : le partage public doit être activé par le propriétaire. La fiche technique mentionne aussi « 2H chrono » en contradiction avec « 1h30 chrono » : le site affiche 1h30.
 6. **Non exécuté volontairement :** aucune fusion dans `main`, aucun push, aucune Pull Request créée, aucun déploiement Vercel, aucune publication — conformément à la consigne de gouvernance.
 
 ---

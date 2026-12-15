@@ -136,10 +136,22 @@ export const site = {
     },
     audiovisualTeaser: {
       eyebrow: "03 — Image & récit",
-      title: "Cadrer un plan ou cadrer un besoin : le même métier de récit.",
+      title: "Un lieu de vie, trois témoignages, un tournage en 1h30 chrono.",
       text:
-        "Depuis 2010, je réalise et produis des contenus audiovisuels avec Zak Prod. Le cadrage, la lumière, le montage et la direction de production nourrissent aujourd’hui ma façon de concevoir des interfaces et des systèmes.",
-      cta: "Découvrir le volet audiovisuel",
+        "À la résidence Le Métropolis, à Chessy, j’ai tourné et réalisé un reportage sur l’habitat inclusif : trois interviews — un résident, une auxiliaire de vie et la chargée de mission — et des plans d’illustration captés sur le vif, sans perturber le quotidien des résidents.",
+      cta: "Voir le reportage",
+      visual: {
+        code: "Reportage terrain · Chessy",
+        badge: "1h30 chrono",
+        overline: "Résidence",
+        title: "Le Métropolis",
+        accent: "L’habitat inclusif à Chessy.",
+        stats: [
+          { value: "1h30", label: "chrono sur le terrain" },
+          { value: "3", label: "interviews" },
+          { value: "11", label: "logements PMR" },
+        ],
+      },
     },
     methodTeaser: {
       eyebrow: "04 — Méthode",

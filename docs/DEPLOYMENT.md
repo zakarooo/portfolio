@@ -78,7 +78,7 @@ CONTACT_TO_EMAIL=basrhicham@gmail.com
    - `/sitemap.xml`, `/robots.txt`, `/og-image.png`, `/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` ;
    - en-têtes de sécurité (CSP, HSTS, X-Frame-Options, etc.) ;
    - test réel du formulaire ;
-   - lecture vidéo sur `/audiovisuel` ;
+   - lecture du reportage sur `/audiovisuel` (vérifier que le fichier Google Drive est partagé en « Tout le monde peut voir » et que le lecteur se lance après clic) ;
    - parcours mobile.
 5. Fusionner et promouvoir en production uniquement après accord explicite.
 
@@ -106,7 +106,7 @@ Tout le contenu est centralisé dans `src/content/fr/` :
 | `projects.ts` | 7 fiches projets : statut, maturité, visuel, liens, stack, contexte, solution, fonctionnalités, architecture, défis, métriques, vérification, limites, avertissement |
 | `skills.ts` | 7 groupes de compétences et exemples liés aux projets |
 | `method.ts` | 8 étapes, livrables, preuves, gouvernance, outils, CTA |
-| `audiovisual.ts` | Film, galerie, savoir-faire, passerelle, archives |
+| `audiovisual.ts` | Reportage Résidence Le Métropolis (liens Google Drive, fiche technique), 4 chapitres, performance terrain, compétences techniques, passerelle, archives |
 | `pages.ts` | Textes des pages Projets, de la fiche projet et de la page 404 |
 
 Ajouter un projet :

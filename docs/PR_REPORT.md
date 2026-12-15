@@ -10,7 +10,7 @@
 
 ## Résumé
 
-Refonte complète du portfolio de Basr Hicham à partir de l’audit du corpus documentaire (CV v5, dépôts et documentations de projets, étude de cas publique Student Up, film promotionnel, contrôles en ligne du 15 décembre 2026).
+Refonte complète du portfolio de Basr Hicham à partir de l’audit du corpus documentaire (CV v5, dépôts et documentations de projets, étude de cas publique Student Up, contrôles en ligne du 15 décembre 2026). Le volet audiovisuel met en avant le reportage terrain « Résidence Le Métropolis : l’habitat inclusif à Chessy ».
 
 L’ancien site one-page « AI Innovation Lab » est remplacé par un site éditorial de 9 pages (+ 7 fiches projets) qui distingue explicitement **production**, **démonstrateur en ligne** et **prototype**, et qui expose pour chaque projet le contexte, l’architecture, les résultats vérifiables et les limites.
 
@@ -24,7 +24,7 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 - 7 projets documentés : Student Up, DroitSéjour, ECU Master Lab, Immobilier Éco-Report, Smart Bien Maroc, MIHOB, UXELLO Field Control (avec avertissement d’absence d’affiliation VINCI Energies / Uxello).
 - Timeline corrigée d’après le CV v5 : PGIE 1995–1997, MAMDA/MCMA 1997–1998, EURO.DK 2002–2016, Zak Prod depuis 2010, indépendant depuis décembre 2025.
 - CV v5 téléchargeable ; e-mail, LinkedIn et GitHub validés ; numéro mobile non affiché sur les pages.
-- Volet audiovisuel fondé sur le film promotionnel Student Up (54 s, 9:16), 5 arrêts sur image réels, savoir-faire et passerelle image → produit ; archives historiques annoncées sur demande.
+- Volet audiovisuel fondé sur le reportage terrain **Résidence Le Métropolis : l’habitat inclusif à Chessy** (1h30 chrono sur le terrain, 3 interviews, 11 logements PMR, Google Drive), déroulé en 4 chapitres, performance production, compétences techniques et passerelle image → produit ; archives historiques annoncées sur demande.
 
 ### Pages et fonctionnalités
 - `/` : hero typographique, carte `system.map` (« Le modèle propose. Le serveur décide. »), positionnement, preuves chiffrées, projets phares, audiovisuel, méthode, CTA.
@@ -32,7 +32,7 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 - `/competences` : 7 domaines avec exemples liés aux projets + stack transverse.
 - `/projets` : liste filtrable par statut (client), légende et compteurs.
 - `/projets/[slug]` : 7 fiches SSG complètes (contexte, objectif, solution, fonctionnalités, architecture, défis, résultats, limites, liens, projet suivant).
-- `/audiovisuel` : lecteur vidéo, galerie, savoir-faire, passerelle, archives.
+- `/audiovisuel` : lecteur Google Drive click-to-play, fiche technique du reportage, 4 chapitres, performance & compétences terrain, passerelle, archives.
 - `/methode` : 8 étapes avec livrables et preuves, 4 règles de gouvernance des agents.
 - `/contact` : coordonnées, CV, formulaire accessible avec validation serveur, anti-spam, rate limiting, Resend et repli mailto prérempli.
 - `not-found`, `sitemap.xml`, `robots.txt`, `icon.svg`, `og-image.png`, JSON-LD `Person` + `WebSite`.
@@ -61,7 +61,7 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 |---|---|
 | `npm run typecheck` | ✅ 0 erreur |
 | `npm run lint` | ✅ 0 erreur, 0 avertissement |
-| `npm test` | ✅ 18/18 (2 fichiers) |
+| `npm test` | ✅ 19/19 (2 fichiers) |
 | `npm run build` | ✅ 20 pages/ressources générées, 7 fiches SSG |
 | API contact (400/405/413/422/429/503 + repli) | ✅ conforme |
 | Navigateur desktop/mobile, filtres, menu, vidéo, formulaire | ✅ conforme |
@@ -77,10 +77,11 @@ Détails complets : `docs/TEST_REPORT.md`.
 ## Points d’attention pour la revue
 
 1. **Contenu factuel :** vérifier que les formulations sur Student Up (71 128 lignes / 201 fichiers issus de l’étude de cas publique, 1 500+ tests), DroitSéjour (QA 8,4/10 du 05/08/2026) et UXELLO (déclaratif CV v5) conviennent.
-2. **UXELLO :** le nom et le contexte sont encadrés par un avertissement explicite ; ne pas retirer cette mention.
-3. **Formulaire :** configurer Resend avant mise en production ; sans clé, le repli mailto est volontaire et fonctionnel.
-4. **URL canonique :** définir `NEXT_PUBLIC_SITE_URL` avant déploiement.
-5. **Audiovisuel / photo :** contenus à compléter par le propriétaire s’il souhaite enrichir ces sections.
+2. **Vidéo Google Drive :** le fichier `1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg` doit être partagé en « Tout le monde peut voir » pour être lu par les visiteurs anonymes ; la CSP autorise désormais `frame-src https://drive.google.com`. La fiche technique indique « 2H chrono » à une ligne mais « 1h30 chrono » dans le titre, la contrainte et la demande : **1h30 est affiché**, à confirmer.
+3. **UXELLO :** le nom et le contexte sont encadrés par un avertissement explicite ; ne pas retirer cette mention.
+4. **Formulaire :** configurer Resend avant mise en production ; sans clé, le repli mailto est volontaire et fonctionnel.
+5. **URL canonique :** définir `NEXT_PUBLIC_SITE_URL` avant déploiement.
+6. **Audiovisuel / photo :** archives historiques et portrait à compléter par le propriétaire s’il souhaite enrichir ces sections.
 
 ---
 

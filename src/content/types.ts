@@ -101,11 +101,3 @@ export interface NavItem {
   label: string;
   href: string;
 }
-
-export interface GalleryItem {
-  src: string;
-  alt: string;
-  caption: string;
-  width: number;
-  height: number;
-}

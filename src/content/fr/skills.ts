@@ -133,7 +133,7 @@ export const skillGroups: SkillGroup[] = [
       "Infographie & supports visuels",
     ],
     examples: [
-      { label: "Film promotionnel Student Up — 54 s, 9:16", href: "/audiovisuel" },
+      { label: "Reportage Résidence Le Métropolis — 1h30 chrono", href: "/audiovisuel" },
       { label: "Zak Prod — réalisateur & directeur de production", href: "/a-propos" },
       { label: "Direction artistique des interfaces produit", href: "/projets" },
     ],

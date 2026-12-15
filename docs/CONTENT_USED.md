@@ -73,7 +73,7 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 | À propos | CV v5, demande initiale, projets |
 | Compétences | CV v5, README et documents techniques des projets ; les exemples pointent vers les fiches |
 | Méthode | Demande initiale (8 étapes), `etat-projet.md`, `13-release-readiness`, `FINAL_QA_REPORT`, `MASTER_AUDIT` Smart Bien, historique OpenCode/PR Student Up |
-| Audiovisuel | CV v5 (Zak Prod), `student up/video/` (storyboard, ENGINE_STATUS, masters, QA), film final `student-up-promo-vertical.mp4` |
+| Audiovisuel | CV v5 (Zak Prod), fiche technique « Tournage & Réalisation Terrain — Résidence Le Métropolis » et lien Google Drive « Video 1 » fournis par le propriétaire le 15/12/2026 |
 | Contact | CV v5, contrôle des URLs, choix de minimisation (mobile présent dans le CV mais non affiché sur les pages) |
 
 ### Précisions sur la méthode
@@ -85,18 +85,40 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 
 ## 4. Médias publiés
 
-| Fichier publié | Source | Transformation | Taille |
+| Élément publié | Source | Transformation | Poids / modalité |
 |---|---|---|---|
 | `public/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` | CV v5 | Aucune | 5,2 Ko |
 | `public/images/projects/student-up.webp` | Capture du site public | 1440×1000 → WebP q84 | 70 Ko |
 | `public/images/projects/droitsejour.webp` | Capture du site public | 1440×1000 → WebP q84 | 48 Ko |
 | `public/images/projects/immobilier-eco-report.webp` | Capture du site public | 1440×1000 → WebP q84 | 47 Ko |
 | `public/images/projects/mihob.webp` | Capture locale de l’export `out/` | 1440×1000 → WebP q84 | 50 Ko |
-| `public/media/student-up/student-up-promo.mp4` | Film final 1080×1920 | H.264/AAC 720×1280, CRF 27, faststart | 2,18 Mo |
-| `public/media/student-up/01-hook.webp` … `05-final.webp` | Extraits du film | 720×1280 WebP q84 | 13–37 Ko chacun |
+| Reportage « Résidence Le Métropolis » | Google Drive, fichier `1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg` | Façade click-to-play `DriveVideo` ; iframe `.../preview` chargé uniquement après clic ; aucun fichier vidéo copié dans le dépôt | Hébergé sur Google Drive ; partage public « Tout le monde peut voir » à confirmer |
 | `public/og-image.png` | Création originale (SVG → PNG) | 1200×630 | 150 Ko |
 | `public/icon.svg`, `src/app/icon.svg` | Création originale | SVG | 534 octets |
 | `src/app/fonts/InstrumentSerif-*.ttf` + `OFL.txt` | Google Fonts | Aucune | ~70 Ko chaque |
+
+> Les anciens médias Student Up (`public/media/student-up/*`) ont été retirés du dépôt : le film promotionnel vertical est remplacé, à la demande du propriétaire, par le reportage Résidence Le Métropolis.
+
+---
+
+## 4 bis. Projet vidéo publié — Résidence Le Métropolis
+
+| Élément | Contenu publié | Source |
+|---|---|---|
+| Titre | « Résidence Le Métropolis : l’habitat inclusif à Chessy » | Fiche technique fournie |
+| Format | Reportage documentaire / Vidéo institutionnelle | Fiche technique |
+| Lieu | Chessy — Résidence Le Métropolis | Fiche technique |
+| Contrainte terrain | 1h30 chrono sur le terrain | Demande du propriétaire + titre de la fiche + section 1 (« Contrainte : 1h30 ») |
+| Rôles | Tournage, réalisation, cadrage et prise de son | Fiche technique (sections 1 et 2) |
+| Vidéo | Google Drive « Video 1 » : vue et lecteur intégré | Lien fourni |
+| Description / parti pris | 1h30 chrono, 3 interviews, 11 logements PMR, domotique, cadrage à hauteur de vision | Fiche technique |
+| 4 chapitres | Accroche & architecture ; démonstration domotique ; témoignages & humain ; ouverture & bilan | Section 3 de la fiche |
+| Performance production | Repérage et installation express ; plan de roulement optimisé ; réactivité et gestion des priorités | Section 1 de la fiche |
+| Compétences techniques | Cadrage adapté & hauteur de vue ; valorisation de l’ergonomie ; prise de son & captation sur le vif | Section 2 de la fiche |
+| Aperçu Accueil | Carte éditoriale « Le Métropolis — L’habitat inclusif à Chessy » avec 1h30 / 3 interviews / 11 logements PMR | Synthèse de la fiche + demande |
+| Savoir-faire (page Compétences) | Exemple « Reportage Résidence Le Métropolis — 1h30 chrono » | Remplace l’ancien exemple Student Up |
+
+**Réserve :** la fiche indique « Temps de réalisation sur le terrain : 2H chrono » sur une ligne, en contradiction avec le titre (« 1h30 »), la section 1 (« Contrainte : 1h30 ») et la demande (« 1h30 chrono »). Le site affiche **1h30 chrono** ; à corriger dans la fiche si la valeur exacte diffère.
 
 ---
 
@@ -109,6 +131,7 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 - Secrets et identifiants trouvés dans les dossiers projets, notamment `ecu-master-lab/tous les liens.docx`, les fichiers `.env*` et `backups/admin-password-*.txt`.
 - Numéro de mobile sur les pages HTML (conservé uniquement dans le CV PDF).
 - Toute image générée présentée comme une capture réelle, toute archive audiovisuelle simulée, toute photo professionnelle inventée.
+- L’ancien film promotionnel Student Up et ses arrêts sur image, retirés du site et de `public/media/` après remplacement par le reportage Le Métropolis.
 
 ---
 
@@ -116,8 +139,9 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 
 1. **Formulaire :** créer une clé Resend, vérifier un domaine d’envoi (ou utiliser l’adresse de test Resend pour les premiers essais), définir `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` ; sans cela, le formulaire valide les champs et propose un e-mail prérempli (mailto).
 2. **Domaine :** définir `NEXT_PUBLIC_SITE_URL` avec l’URL canonique finale avant mise en ligne.
-3. **Audiovisuel :** ajouter 6 à 12 archives historiques (films, publicités, clips, documentaires, photographies) avec autorisations de diffusion, si leur publication est souhaitée.
-4. **UXELLO :** si le prototype doit être davantage valorisé, fournir un dépôt ou des captures et confirmer les chiffres déclaratifs.
-5. **LinkedIn :** vérifier l’URL publique exacte du profil.
-6. **Photo professionnelle :** ajouter un portrait si disponible et validé.
-7. **Revue trimestrielle :** actualiser les chiffres datés (tests, CI, statuts, disponibilité).
+3. **Vidéo Google Drive :** autoriser l’accès public (« Tout le monde peut voir ») pour que le lecteur s’affiche pour tous les visiteurs ; ajouter éventuellement une miniature ou une capture si souhaité. Confirmer si la durée de terrain à afficher est **1h30** (valeur retenue) ou **2H**.
+4. **Audiovisuel :** ajouter 6 à 12 archives historiques (films, publicités, clips, documentaires, photographies) avec autorisations de diffusion, si leur publication est souhaitée.
+5. **UXELLO :** si le prototype doit être davantage valorisé, fournir un dépôt ou des captures et confirmer les chiffres déclaratifs.
+6. **LinkedIn :** vérifier l’URL publique exacte du profil.
+7. **Photo professionnelle :** ajouter un portrait si disponible et validé.
+8. **Revue trimestrielle :** actualiser les chiffres datés (tests, CI, statuts, disponibilité).

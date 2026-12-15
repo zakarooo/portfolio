@@ -69,7 +69,7 @@ Différenciateurs :
 | `/competences` | Compétences | 7 domaines, exemples concrets par domaine, stack transverse | Prouver les compétences sans pourcentages arbitraires |
 | `/projets` | Projets | Liste filtrable par statut (production / démonstrateur / prototype) | Donner une vue d’ensemble honnête |
 | `/projets/[slug]` | Fiche projet (×7) | Contexte, objectif, solution, fonctionnalités, architecture, défis, résultats, limites, liens | Servir de support d’entretien et de preuve technique |
-| `/audiovisuel` | Audiovisuel | Film Student Up, galerie de 5 images, 6 savoir-faire, passerelle image → produit, archives sur demande | Valoriser la double compétence |
+| `/audiovisuel` | Audiovisuel | Reportage terrain « Résidence Le Métropolis : l’habitat inclusif à Chessy » (Google Drive), 4 chapitres, performance production, compétences techniques, passerelle image → produit, archives sur demande | Valoriser la double compétence et l’agilité terrain |
 | `/methode` | Méthode | 8 étapes avec livrables et preuves, 4 règles de gouvernance des agents | Rassurer sur la fiabilité et la traçabilité |
 | `/contact` | Contact | Coordonnées validées, CV, formulaire avec repli e-mail | Convertir sans friction |
 | `/api/contact` | Route API | Validation, anti-spam, rate limiting, envoi Resend ou repli mailto | Sécuriser et rendre le contact fiable |
