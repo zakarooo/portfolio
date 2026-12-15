@@ -55,7 +55,7 @@ describe("intégrité du contenu", () => {
   });
 
   it("utilise la photo de profil comme logo et l’ancien CV", () => {
-    for (const file of ["/images/logo/hicham-basr-mark.webp", "/icon.png", "/cv/CV_Hicham_Basr_AI_Product_Builder.pdf"]) {
+    for (const file of ["/images/logo/hicham-basr-portrait.webp", "/icon.png", "/cv/CV_Hicham_Basr_AI_Product_Builder.pdf"]) {
       const absolute = path.join(publicDir, file);
       expect(existsSync(absolute), `Fichier manquant : ${file}`).toBe(true);
       expect(statSync(absolute).size, `Fichier vide : ${file}`).toBeGreaterThan(3000);

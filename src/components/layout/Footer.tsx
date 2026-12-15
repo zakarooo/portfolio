@@ -18,13 +18,13 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="relative block h-10 w-10 shrink-0">
-                <span className="block h-10 w-10 overflow-hidden rounded-[11px] border border-white/20 bg-white/[0.03]">
+              <span className="relative block h-12 w-9 shrink-0">
+                <span className="block h-full w-full overflow-hidden rounded-[10px] border border-white/20 bg-white/[0.03]">
                   <Image
-                    src="/images/logo/hicham-basr-mark.webp"
+                    src="/images/logo/hicham-basr-portrait.webp"
                     alt=""
-                    width={96}
-                    height={96}
+                    width={90}
+                    height={120}
                     className="h-full w-full object-cover"
                   />
                 </span>

@@ -140,7 +140,7 @@ Vérifié sur 1440×900 et 390×844 : `scrollWidth === clientWidth` sur toutes l
 | Reportage Résidence Le Métropolis | Fichier Google Drive fourni par le propriétaire (`1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg`) | Façade click-to-play `DriveVideo` + iframe de prévisualisation Google Drive après clic | Page Audiovisuel et aperçu accueil ; la vidéo reste hébergée sur Google Drive |
 | Polices Geist | Déjà présentes dans le dépôt | Conservées | Licence SIL OFL |
 | Instrument Serif | Google Fonts (dépôt officiel) | Auto-hébergée, licence `InstrumentSerif-OFL.txt` incluse | SIL OFL |
-| Photo de profil (logo, favicon, OG) | `DOSSIE PHOTO CV/WhatsApp Image 2026-11-27 at 16.48.51 (3).jpeg` | Recadrage carré 700×700 centré sur le visage, WebP 256×256 pour le logo, PNG 256×256 pour l’icône, miniature 46×46 intégrée à l’OG | Remplace le monogramme « HB » dans la navbar, le menu mobile, le footer, le favicon et l’image de partage |
+| Photo de profil (logo, favicon, OG) | `DOSSIE PHOTO CV/WhatsApp Image 2026-11-27 at 16.48.51 (3).jpeg` | Recadrage portrait 3:4 pour le logo (WebP 360×480), cadre portrait 33×44 px dans la navbar et 36×48 px dans le footer, cadre portrait 168×224 intégré à l’icône PNG 256×256, miniature portrait 46×60 dans l’OG | Remplace le monogramme « HB » dans la navbar, le menu mobile, le footer, le favicon et l’image de partage |
 | Ancien CV PDF | `DOSSIE PHOTO CV/cv python.odt` (script Python contenant l’ancien CV) | Régénéré en PDF A4 une page, sans la mention de localisation | Téléchargeable depuis le site |
 | Blueprints Smart Bien Maroc, UXELLO, ECU | Création originale dans le code | SVG/CSS | Mention « schéma de principe » |
 

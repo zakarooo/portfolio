@@ -92,7 +92,7 @@ Commande : `npm test` — **2 fichiers, 21 tests, 21 réussis**.
 - le reportage Résidence Le Métropolis pointe vers le bon fichier Google Drive (vue et lecteur intégré), affiche la contrainte 1h30, comporte 4 chapitres, 3 blocs performance et 3 blocs techniques, et plus aucune référence Student Up dans la section audiovisuelle ;
 - aucun numéro de téléphone, aucune chaîne de connexion PostgreSQL, aucune clé `sk-…` ou `npg_…` dans le contenu du site ;
 - aucune métrique marketing non vérifiée d’ECU Master Lab (« 98 % », « 10K », « 45 s ») dans ses métriques ;
-- la photo de profil (`images/logo/hicham-basr-mark.webp`), l’icône (`icon.png`) et le CV PDF sont présents et non vides ;
+- la photo de profil (`images/logo/hicham-basr-portrait.webp`), l’icône (`icon.png`) et le CV PDF sont présents et non vides ;
 - aucune mention « Disponible à partir de février 2027 », « Paris / Île-de-France », « Île-de-France », « février 2027 », « Localisation » ou « Mobilité » ne subsiste dans le contenu publié.
 
 ---
@@ -248,7 +248,7 @@ Les tests navigateur et axe fine-grained ont été exécutés avec le Chromium P
 | `npm test` | ✅ 21/21 (contact 11, contenu 10) |
 | `npm run build` | ✅ 19 pages/ressources générées, 7 fiches SSG |
 | `/`, `/a-propos`, `/contact` — texte affiché | ✅ aucune occurrence de « Disponible à partir de février 2027 », « Paris / Île-de-France », « Île-de-France » ou « février 2027 » ; plus de « HB » visible |
-| Logo photo | ✅ image de profil chargée dans la navbar (96 px) et le footer ; menu mobile contrôlé visuellement |
+| Logo photo | ✅ cadre portrait 3:4 (33×44 px navbar et menu mobile, 36×48 px footer), image 360×480 chargée ; favicon avec cadre portrait intégré ; OG avec portrait 46×60 |
 | `/icon.png` | ✅ HTTP 200, `image/png`, 50 401 octets |
 | `/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` | ✅ HTTP 200, `application/pdf`, 81 521 octets, 1 page, ancien CV sans mention de localisation |
 | Accessibilité axe-core (`/`, `/a-propos`, `/contact`) | ✅ 0 violation WCAG A/AA |

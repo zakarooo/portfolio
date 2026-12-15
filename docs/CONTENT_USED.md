@@ -88,8 +88,8 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 | Élément publié | Source | Transformation | Poids / modalité |
 |---|---|---|---|
 | `public/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` | Ancien CV (`DOSSIE PHOTO CV/cv python.odt`) | Régénéré en PDF A4 une page (HTML → PDF Chromium), sans la ligne de localisation | 81 Ko |
-| `public/images/logo/hicham-basr-mark.webp` | `DOSSIE PHOTO CV/WhatsApp Image 2026-11-27 at 16.48.51 (3).jpeg` | Recadrage carré 700×700 centré sur le visage, redimensionné en 256×256 WebP | 9,6 Ko — navbar, menu mobile, footer |
-| `public/icon.png` | Même photo | Recadrage carré 256×256 PNG | 50 Ko — favicon / icône Apple |
+| `public/images/logo/hicham-basr-portrait.webp` | `DOSSIE PHOTO CV/WhatsApp Image 2026-11-27 at 16.48.51 (3).jpeg` | Recadrage portrait 3:4 (720×960) centré sur le visage et les épaules, redimensionné en 360×480 WebP | 19,5 Ko — cadre portrait 33×44 px (navbar, menu mobile) et 36×48 px (footer) |
+| `public/icon.png` | Même photo | Icône carrée 256×256 PNG contenant le cadre portrait 168×224 arrondi sur fond nuit | 38 Ko — favicon / icône Apple |
 | `public/images/projects/student-up.webp` | Capture du site public | 1440×1000 → WebP q84 | 70 Ko |
 | `public/images/projects/droitsejour.webp` | Capture du site public | 1440×1000 → WebP q84 | 48 Ko |
 | `public/images/projects/immobilier-eco-report.webp` | Capture du site public | 1440×1000 → WebP q84 | 47 Ko |

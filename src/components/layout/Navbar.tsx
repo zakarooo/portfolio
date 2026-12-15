@@ -68,13 +68,13 @@ export default function Navbar() {
             }`}
           >
             <Link href="/" className="group flex shrink-0 items-center gap-3">
-              <span className="relative block h-9 w-9 shrink-0">
-                <span className="block h-9 w-9 overflow-hidden rounded-[10px] border border-white/20 bg-white/[0.03] transition-colors group-hover:border-cyan/60">
+              <span className="relative block h-11 w-[33px] shrink-0">
+                <span className="block h-full w-full overflow-hidden rounded-[9px] border border-white/20 bg-white/[0.03] transition-colors group-hover:border-cyan/60">
                   <Image
-                    src="/images/logo/hicham-basr-mark.webp"
+                    src="/images/logo/hicham-basr-portrait.webp"
                     alt=""
-                    width={96}
-                    height={96}
+                    width={90}
+                    height={120}
                     priority
                     className="h-full w-full object-cover"
                   />
@@ -151,13 +151,13 @@ export default function Navbar() {
       >
         <div className="container-page flex h-20 shrink-0 items-center justify-between border-b border-white/[0.07]">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-            <span className="relative block h-9 w-9 shrink-0">
-              <span className="block h-9 w-9 overflow-hidden rounded-[10px] border border-white/20 bg-white/[0.03]">
+            <span className="relative block h-11 w-[33px] shrink-0">
+              <span className="block h-full w-full overflow-hidden rounded-[9px] border border-white/20 bg-white/[0.03]">
                 <Image
-                  src="/images/logo/hicham-basr-mark.webp"
+                  src="/images/logo/hicham-basr-portrait.webp"
                   alt=""
-                  width={96}
-                  height={96}
+                  width={90}
+                  height={120}
                   className="h-full w-full object-cover"
                 />
               </span>
