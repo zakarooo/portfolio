@@ -1,0 +1,75 @@
+import { existsSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { content } from "@/content";
+
+const publicDir = path.resolve(__dirname, "..", "public");
+
+describe("intégrité du contenu", () => {
+  it("publie sept projets avec des slugs uniques", () => {
+    expect(content.projects).toHaveLength(7);
+    const slugs = content.projects.map((project) => project.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("associe un statut, une maturité et des limites à chaque projet", () => {
+    for (const project of content.projects) {
+      expect(project.status).toMatch(/^(production|demo|prototype)$/);
+      expect(project.maturity.length).toBeGreaterThan(10);
+      expect(project.limits.length).toBeGreaterThan(0);
+      expect(project.metrics.length).toBeGreaterThanOrEqual(3);
+      expect(project.architecture.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("répartit les projets entre production, démonstrateurs et prototypes", () => {
+    const counts = content.projects.reduce<Record<string, number>>((acc, project) => {
+      acc[project.status] = (acc[project.status] ?? 0) + 1;
+      return acc;
+    }, {});
+    expect(counts.production).toBe(2);
+    expect(counts.demo).toBe(2);
+    expect(counts.prototype).toBe(3);
+  });
+
+  it("ne revendique aucune affiliation officielle pour UXELLO", () => {
+    const uxello = content.projects.find((project) => project.slug === "uxello-field-control");
+    expect(uxello).toBeTruthy();
+    const disclaimer = `${uxello?.disclaimer ?? ""} ${(uxello?.limits ?? []).join(" ")}`.toLowerCase();
+    expect(disclaimer).toContain("aucune affiliation");
+    expect(disclaimer).toContain("vinci energies");
+    expect(disclaimer).toContain("uxello");
+  });
+
+  it("pointe vers des médias et un CV réellement présents dans public/", () => {
+    const files = [
+      content.site.cvUrl,
+      ...content.projects.flatMap((project) => (project.visual.src ? [project.visual.src] : [])),
+      content.audiovisualPage.film.video,
+      content.audiovisualPage.film.poster,
+      ...content.audiovisualPage.gallery.map((item) => item.src),
+    ];
+
+    for (const file of files) {
+      const absolute = path.join(publicDir, file);
+      expect(existsSync(absolute), `Fichier manquant : ${file}`).toBe(true);
+      expect(statSync(absolute).size, `Fichier vide : ${file}`).toBeGreaterThan(1000);
+    }
+  });
+
+  it("n’expose aucun numéro de téléphone ni secret dans le contenu du site", () => {
+    const serialized = JSON.stringify(content);
+    expect(serialized).not.toMatch(/06\s?66\s?35\s?83\s?52/);
+    expect(serialized).not.toMatch(/postgresql:\/\//i);
+    expect(serialized).not.toMatch(/sk-[a-zA-Z0-9]{16,}/);
+    expect(serialized).not.toMatch(/npg_[a-zA-Z0-9]+/);
+  });
+
+  it("ne reprend pas les chiffres marketing non vérifiés d’ECU Master Lab dans ses métriques", () => {
+    const ecu = content.projects.find((project) => project.slug === "ecu-master-lab");
+    const metrics = JSON.stringify(ecu?.metrics ?? []);
+    expect(metrics).not.toContain("98 %");
+    expect(metrics).not.toContain("10K");
+    expect(metrics).not.toContain("45 s");
+  });
+});

@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { WebVitals } from "@/components/ui/WebVitals";
-import CustomCursor, { CursorTrail } from "@/components/ui/CustomCursor";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { content } from "@/content";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -13,6 +12,7 @@ const geistSans = localFont({
   display: "swap",
   adjustFontFallback: "Arial",
 });
+
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
@@ -21,48 +21,176 @@ const geistMono = localFont({
   adjustFontFallback: "Arial",
 });
 
-export const metadata: Metadata = {
-  title: "Hicham Basr — Consultant IA & Automatisation",
-  description:
-    "Consultant IA & Automatisation, Prompt Engineer, Chef de Projet Digital — 20+ ans à l'intersection de l'audiovisuel, du développement logiciel et de l'intelligence artificielle.",
-  keywords: [
-    "Hicham Basr",
-    "Consultant IA",
-    "Automatisation",
-    "n8n",
-    "Prompt Engineering",
-    "FastAPI",
-    "Next.js",
-    "SaaS",
-    "Chef de Projet Digital",
-    "Intelligence Artificielle",
-    "Développement Logiciel",
-    "Agents Autonomes",
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "./fonts/InstrumentSerif-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/InstrumentSerif-Italic.ttf",
+      weight: "400",
+      style: "italic",
+    },
   ],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const { site } = content;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.seo.title,
+    template: "%s · Basr Hicham",
+  },
+  description: site.seo.description,
+  keywords: [...site.seo.keywords],
+  authors: [{ name: site.name, url: site.linkedin }],
+  creator: site.name,
+  publisher: site.name,
+  applicationName: "Portfolio Basr Hicham",
+  category: "technology",
+  alternates: {
+    canonical: "/",
+    languages: {
+      fr: "/",
+    },
+  },
   openGraph: {
-    title: "Hicham Basr — Consultant IA & Automatisation",
-    description:
-      "J'imagine, développe et transforme des idées en plateformes d'intelligence artificielle, SaaS et produits numériques.",
     type: "website",
+    locale: "fr_FR",
+    url: "/",
+    siteName: "Basr Hicham — AI Product Builder",
+    title: site.seo.title,
+    description: site.seo.description,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Basr Hicham — AI Product Builder, concepteur de solutions IA",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seo.title,
+    description: site.seo.description,
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#05080f",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: site.displayName,
+  jobTitle: "AI Product Builder — Concepteur de solutions IA",
+  description: site.seo.description,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Paris",
+    addressRegion: "Île-de-France",
+    addressCountry: "FR",
+  },
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: [
+    "Intelligence artificielle",
+    "Agents IA",
+    "Model Context Protocol (MCP)",
+    "Mastra",
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Neon",
+    "Automatisation",
+    "Réalisation audiovisuelle",
+    "Production audiovisuelle",
+  ],
+  knowsLanguage: [
+    { "@type": "Language", name: "Français", proficiency: "Native" },
+    { "@type": "Language", name: "Anglais", proficiency: "B1" },
+  ],
+  hasCredential: [
+    "Google — AI Fundamentals",
+    "Google — AI for Research and Insights",
+    "Google — AI for Brainstorming and Planning",
+    "Google — AI for Writing and Communicating",
+  ].map((name) => ({
+    "@type": "EducationalOccupationalCredential",
+    name,
+    credentialCategory: "certificate",
+    recognizedBy: { "@type": "Organization", name: "Google" },
+  })),
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Basr Hicham — AI Product Builder",
+  url: site.url,
+  inLanguage: "fr-FR",
+  author: { "@type": "Person", name: site.name },
+};
+
+function serializeJsonLd(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className="dark scroll-smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
-      >
-        <CustomCursor />
-        <CursorTrail />
-        {children}
-        <WebVitals />
-        <Analytics />
-        <SpeedInsights />
+    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+      <body>
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <a
+          href="#contenu"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-cyan px-4 py-2 text-sm font-medium text-ink transition-transform focus:translate-y-0"
+        >
+          Aller au contenu
+        </a>
+        <div className="flex min-h-screen flex-col">
+          <Navbar />
+          <main id="contenu" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
+        />
       </body>
     </html>
   );
