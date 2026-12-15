@@ -99,11 +99,11 @@ function HomeHero() {
             style={{ "--d": "500ms" } as CSSProperties}
           >
             <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden="true" />
-              Disponible à partir de février 2027
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true" />
+              Applications IA · Agents intelligents · Full-stack
             </span>
             <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden="true" />
-            <span>Paris / Île-de-France</span>
+            <span>De l’idée à la production</span>
           </div>
         </div>
 

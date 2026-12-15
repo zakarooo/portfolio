@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { content } from "@/content";
@@ -17,9 +18,20 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3">
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/15 bg-white/[0.03] font-mono text-xs font-semibold text-white">
-                HB
-                <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-cyan" />
+              <span className="relative block h-10 w-10 shrink-0">
+                <span className="block h-10 w-10 overflow-hidden rounded-[11px] border border-white/20 bg-white/[0.03]">
+                  <Image
+                    src="/images/logo/hicham-basr-mark.webp"
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <span
+                  className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-night bg-cyan"
+                  aria-hidden="true"
+                />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white">

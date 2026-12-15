@@ -92,8 +92,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
+    apple: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
   },
 };
 
@@ -113,12 +113,6 @@ const personJsonLd = {
   description: site.seo.description,
   url: site.url,
   email: `mailto:${site.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Paris",
-    addressRegion: "Île-de-France",
-    addressCountry: "FR",
-  },
   sameAs: [site.linkedin, site.github],
   knowsAbout: [
     "Intelligence artificielle",

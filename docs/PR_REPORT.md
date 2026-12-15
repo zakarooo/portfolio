@@ -19,11 +19,12 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 ## Changements principaux
 
 ### Contenu et positionnement
-- Positionnement `AI Product Builder — Concepteur de solutions IA`, Paris / Île-de-France, disponibilité février 2027.
+- Positionnement `AI Product Builder — Concepteur de solutions IA`. Les mentions de localisation (« Paris / Île-de-France ») et de disponibilité (« février 2027 ») ont été retirées à la demande du propriétaire de toutes les pages, métadonnées, JSON-LD et de l’image Open Graph.
 - Suppression des affirmations non étayées de l’ancien site (100+ produits, 6 plateformes en production, projets fictifs, chiffres marketing ECU, dates erronées).
 - 7 projets documentés : Student Up, DroitSéjour, ECU Master Lab, Immobilier Éco-Report, Smart Bien Maroc, MIHOB, UXELLO Field Control (avec avertissement d’absence d’affiliation VINCI Energies / Uxello).
 - Timeline corrigée d’après le CV v5 : PGIE 1995–1997, MAMDA/MCMA 1997–1998, EURO.DK 2002–2016, Zak Prod depuis 2010, indépendant depuis décembre 2025.
-- CV v5 téléchargeable ; e-mail, LinkedIn et GitHub validés ; numéro mobile non affiché sur les pages.
+- **Ancien CV** téléchargeable (PDF régénéré depuis `DOSSIE PHOTO CV/cv python.odt`, sans mention de localisation) ; e-mail, LinkedIn et GitHub validés ; numéro mobile non affiché sur les pages.
+- **Photo de profil** du dossier `DOSSIE PHOTO CV` utilisée comme logo (navbar, menu mobile, footer), favicon (`/icon.png`) et image Open Graph, en remplacement du monogramme « HB ».
 - Volet audiovisuel fondé sur le reportage terrain **Résidence Le Métropolis : l’habitat inclusif à Chessy** (1h30 chrono sur le terrain, 3 interviews, 11 logements PMR, Google Drive), déroulé en 4 chapitres, performance production, compétences techniques et passerelle image → produit ; archives historiques annoncées sur demande.
 
 ### Pages et fonctionnalités
@@ -35,7 +36,7 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 - `/audiovisuel` : lecteur Google Drive click-to-play, fiche technique du reportage, 4 chapitres, performance & compétences terrain, passerelle, archives.
 - `/methode` : 8 étapes avec livrables et preuves, 4 règles de gouvernance des agents.
 - `/contact` : coordonnées, CV, formulaire accessible avec validation serveur, anti-spam, rate limiting, Resend et repli mailto prérempli.
-- `not-found`, `sitemap.xml`, `robots.txt`, `icon.svg`, `og-image.png`, JSON-LD `Person` + `WebSite`.
+- `not-found`, `sitemap.xml`, `robots.txt`, `icon.png`, `og-image.png`, JSON-LD `Person` + `WebSite` (sans adresse).
 
 ### Design et technique
 - Nouvelle direction artistique « blueprint éditorial » : bleu nuit, papier, cyan, Geist + Instrument Serif (OFL, auto-hébergée).
@@ -51,7 +52,7 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 
 - **Ajoutés :** `src/app/{a-propos,competences,projets,projets/[slug],audiovisuel,methode,contact,api/contact}/`, `src/components/{layout,ui,projects,contact}/`, `src/content/`, `src/lib/contact.ts`, `tests/`, `public/`, `docs/`.
 - **Modifiés :** `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `next.config.mjs`, `tailwind.config.ts`, `package.json`, `package-lock.json`, `README.md`, `postcss.config.mjs`.
-- **Supprimés :** anciens composants 3D/effets/curseur/sections one-page, `src/lib/animations.ts`, `src/lib/utils.ts`, `src/app/favicon.ico` (remplacé par `src/app/icon.svg` + `public/icon.svg`).
+- **Supprimés :** anciens composants 3D/effets/curseur/sections one-page, `src/lib/animations.ts`, `src/lib/utils.ts`, `src/app/favicon.ico`, anciens `icon.svg` (remplacés par `public/icon.png` issu de la photo), anciens médias Student Up.
 
 ---
 
@@ -61,8 +62,8 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 |---|---|
 | `npm run typecheck` | ✅ 0 erreur |
 | `npm run lint` | ✅ 0 erreur, 0 avertissement |
-| `npm test` | ✅ 19/19 (2 fichiers) |
-| `npm run build` | ✅ 20 pages/ressources générées, 7 fiches SSG |
+| `npm test` | ✅ 21/21 (2 fichiers) |
+| `npm run build` | ✅ 19 pages/ressources générées, 7 fiches SSG |
 | API contact (400/405/413/422/429/503 + repli) | ✅ conforme |
 | Navigateur desktop/mobile, filtres, menu, vidéo, formulaire | ✅ conforme |
 | Liens internes | ✅ 29/29 |

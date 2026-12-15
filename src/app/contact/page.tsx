@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import {
   ArrowUpRight,
-  CalendarClock,
   Download,
   Languages,
   Mail,
-  MapPin,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { content } from "@/content";
@@ -18,7 +16,7 @@ const { site, contactPage } = content;
 export const metadata: Metadata = {
   title: "Contact — Parlons de votre prochain produit",
   description:
-    "Contacter Basr Hicham, AI Product Builder à Paris : e-mail, LinkedIn, GitHub, formulaire de contact et téléchargement du CV. Disponible à partir de février 2027.",
+    "Contacter Basr Hicham, AI Product Builder : e-mail, LinkedIn, GitHub, formulaire de contact et téléchargement du CV.",
   alternates: { canonical: "/contact" },
 };
 
@@ -48,10 +46,8 @@ export default function ContactPage() {
   ];
 
   const facts = [
-    { icon: MapPin, label: contactPage.locationLabel, value: site.location },
-    { icon: MapPin, label: contactPage.mobilityLabel, value: site.mobility },
-    { icon: CalendarClock, label: contactPage.availabilityLabel, value: site.availability },
     { icon: Languages, label: contactPage.languagesLabel, value: site.languages },
+    { icon: Mail, label: contactPage.responseLabel, value: contactPage.responseNote },
   ];
 
   return (

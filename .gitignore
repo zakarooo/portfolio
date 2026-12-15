@@ -31,6 +31,8 @@ yarn-error.log*
 # vercel
 .vercel
 
+# dossier source fourni par le propriétaire (photo + ancien CV)
+/DOSSIE PHOTO CV/
 # lighthouse CI
 .lighthouseci
 

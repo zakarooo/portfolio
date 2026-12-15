@@ -54,6 +54,24 @@ describe("intégrité du contenu", () => {
     }
   });
 
+  it("utilise la photo de profil comme logo et l’ancien CV", () => {
+    for (const file of ["/images/logo/hicham-basr-mark.webp", "/icon.png", "/cv/CV_Hicham_Basr_AI_Product_Builder.pdf"]) {
+      const absolute = path.join(publicDir, file);
+      expect(existsSync(absolute), `Fichier manquant : ${file}`).toBe(true);
+      expect(statSync(absolute).size, `Fichier vide : ${file}`).toBeGreaterThan(3000);
+    }
+  });
+
+  it("ne publie plus de mention de disponibilité ou de localisation", () => {
+    const serialized = JSON.stringify(content);
+    expect(serialized).not.toContain("Disponible à partir de février 2027");
+    expect(serialized).not.toContain("Paris / Île-de-France");
+    expect(serialized).not.toContain("Île-de-France");
+    expect(serialized).not.toContain("février 2027");
+    expect(serialized).not.toContain("Localisation");
+    expect(serialized).not.toContain("Mobilité");
+  });
+
   it("présente le reportage Résidence Le Métropolis avec son lecteur Google Drive", () => {
     const { reportage, chapters, performance, technical } = content.audiovisualPage;
     expect(reportage.title).toContain("Résidence Le Métropolis");

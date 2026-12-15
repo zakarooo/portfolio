@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -67,9 +68,21 @@ export default function Navbar() {
             }`}
           >
             <Link href="/" className="group flex shrink-0 items-center gap-3">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.03] font-mono text-[11px] font-semibold tracking-[-0.04em] text-white transition-colors group-hover:border-cyan/50">
-                HB
-                <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-cyan" />
+              <span className="relative block h-9 w-9 shrink-0">
+                <span className="block h-9 w-9 overflow-hidden rounded-[10px] border border-white/20 bg-white/[0.03] transition-colors group-hover:border-cyan/60">
+                  <Image
+                    src="/images/logo/hicham-basr-mark.webp"
+                    alt=""
+                    width={96}
+                    height={96}
+                    priority
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <span
+                  className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-night bg-cyan"
+                  aria-hidden="true"
+                />
               </span>
               <span className="hidden flex-col leading-none sm:flex">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.19em] text-white">
@@ -138,8 +151,20 @@ export default function Navbar() {
       >
         <div className="container-page flex h-20 shrink-0 items-center justify-between border-b border-white/[0.07]">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.03] font-mono text-[11px] font-semibold text-white">
-              HB
+            <span className="relative block h-9 w-9 shrink-0">
+              <span className="block h-9 w-9 overflow-hidden rounded-[10px] border border-white/20 bg-white/[0.03]">
+                <Image
+                  src="/images/logo/hicham-basr-mark.webp"
+                  alt=""
+                  width={96}
+                  height={96}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span
+                className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-night bg-cyan"
+                aria-hidden="true"
+              />
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-[11px] font-semibold uppercase tracking-[0.19em] text-white">

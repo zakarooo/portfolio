@@ -14,14 +14,14 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 | E-mail `basrhicham@gmail.com` | CV v1 à v5 + commit existant | Affiché sur Contact, footer, CV, métadonnées |
 | LinkedIn `linkedin.com/in/basr-hicham` | CV v3, v4, v5 | HEAD LinkedIn 405 (anti-bot) ; non revalidé autrement |
 | GitHub `github.com/zakarooo` | CV v3–v5 + API GitHub (HTTP 200) | Validé |
-| Localisation Paris / Île-de-France, mobilité Île-de-France | CV v5 | Concordant |
-| Disponibilité « à partir de février 2027 » | CV v5 + demande | Formulé « Disponible à partir de février 2027 » |
+| Localisation et disponibilité | CV v5 | **Retirées du site** à la demande du propriétaire (15/12/2026) : plus aucune mention « Paris / Île-de-France », « Île-de-France » ou « Disponible à partir de février 2027 » dans les pages, métadonnées, JSON-LD ou l’image Open Graph |
 | Français natif, anglais B1 | CV v5 | Concordant |
 | Formation : niveau Bac+2, Technicien Gestion informatique, PGIE (1995–1997) | CV v5 | Non présent dans les CV v1–v4 |
 | Expériences : MAMDA/MCMA Rabat 1997–1998 ; EURO.DK 2002–2016 ; Zak Prod mai 2010–aujourd’hui ; indépendant déc. 2025–aujourd’hui | CV v5 | Corrige l’ancien site (« avant 2002 », « designer web ») |
 | Certifications Google : AI Fundamentals ; AI for Research and Insights ; AI for Brainstorming and Planning ; AI for Writing and Communicating | CV v3–v5 | Sans date d’obtention ; présentées comme déclarées |
 | Postes cibles (AI Product Builder, Concepteur de solutions IA, AI Solutions Developer, AI Agent Developer, AI Automation Specialist, Développeur SaaS) | CV v1 + v5 | Reformulés en « Ce que je recherche » |
-| Téléphone `06 66 35 83 52` | CV v5 | **Non affiché sur les pages** ; reste dans le CV PDF téléchargeable |
+| Téléphone `06 66 35 83 52` | CV v5 + ancien CV | **Non affiché sur les pages** ; reste dans le CV PDF téléchargeable |
+| Ancien CV (contenu PROFIL, COMPÉTENCES, EXPÉRIENCES, PROJETS NUMÉRIQUES, FORMATION & LANGUES) | `DOSSIE PHOTO CV/cv python.odt` | Publié en PDF à la demande du propriétaire ; la mention de localisation « Île-de-France, France » a été retirée. Le fichier source est un script Python, pas un ODT mis en page |
 
 ---
 
@@ -87,14 +87,16 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 
 | Élément publié | Source | Transformation | Poids / modalité |
 |---|---|---|---|
-| `public/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` | CV v5 | Aucune | 5,2 Ko |
+| `public/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` | Ancien CV (`DOSSIE PHOTO CV/cv python.odt`) | Régénéré en PDF A4 une page (HTML → PDF Chromium), sans la ligne de localisation | 81 Ko |
+| `public/images/logo/hicham-basr-mark.webp` | `DOSSIE PHOTO CV/WhatsApp Image 2026-11-27 at 16.48.51 (3).jpeg` | Recadrage carré 700×700 centré sur le visage, redimensionné en 256×256 WebP | 9,6 Ko — navbar, menu mobile, footer |
+| `public/icon.png` | Même photo | Recadrage carré 256×256 PNG | 50 Ko — favicon / icône Apple |
 | `public/images/projects/student-up.webp` | Capture du site public | 1440×1000 → WebP q84 | 70 Ko |
 | `public/images/projects/droitsejour.webp` | Capture du site public | 1440×1000 → WebP q84 | 48 Ko |
 | `public/images/projects/immobilier-eco-report.webp` | Capture du site public | 1440×1000 → WebP q84 | 47 Ko |
 | `public/images/projects/mihob.webp` | Capture locale de l’export `out/` | 1440×1000 → WebP q84 | 50 Ko |
 | Reportage « Résidence Le Métropolis » | Google Drive, fichier `1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg` | Façade click-to-play `DriveVideo` ; iframe `.../preview` chargé uniquement après clic ; aucun fichier vidéo copié dans le dépôt | Hébergé sur Google Drive ; partage public « Tout le monde peut voir » à confirmer |
 | `public/og-image.png` | Création originale (SVG → PNG) | 1200×630 | 150 Ko |
-| `public/icon.svg`, `src/app/icon.svg` | Création originale | SVG | 534 octets |
+| `public/og-image.png` (mis à jour) | Création originale + photo de profil | Ancien bloc « HB » remplacé par la photo recadrée 46×46 ; badge « Paris / Île-de-France » remplacé par « Portfolio · 2026 » | 153 Ko |
 | `src/app/fonts/InstrumentSerif-*.ttf` + `OFL.txt` | Google Fonts | Aucune | ~70 Ko chaque |
 
 > Les anciens médias Student Up (`public/media/student-up/*`) ont été retirés du dépôt : le film promotionnel vertical est remplacé, à la demande du propriétaire, par le reportage Résidence Le Métropolis.
@@ -143,5 +145,5 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 4. **Audiovisuel :** ajouter 6 à 12 archives historiques (films, publicités, clips, documentaires, photographies) avec autorisations de diffusion, si leur publication est souhaitée.
 5. **UXELLO :** si le prototype doit être davantage valorisé, fournir un dépôt ou des captures et confirmer les chiffres déclaratifs.
 6. **LinkedIn :** vérifier l’URL publique exacte du profil.
-7. **Photo professionnelle :** ajouter un portrait si disponible et validé.
-8. **Revue trimestrielle :** actualiser les chiffres datés (tests, CI, statuts, disponibilité).
+7. **Cohérence ancien CV / site :** l’ancien CV publié (choisi par le propriétaire) indique EURO.DK 2002–2008, Bac+2 1996 et « Arabe courant », alors que la frise du site conserve les données du CV v5 (EURO.DK 2002–2016, PGIE 1995–1997, anglais B1). À harmoniser si souhaité.
+8. **Revue trimestrielle :** actualiser les chiffres datés (tests, CI, statuts).

@@ -12,8 +12,8 @@
 |---|---|---|
 | TypeScript (`npm run typecheck`) | ✅ 0 erreur | `tsc --noEmit` |
 | ESLint (`npm run lint`) | ✅ 0 erreur, 0 avertissement | `next lint` |
-| Tests unitaires (`npm test`) | ✅ 19/19 | 2 fichiers : contact (11), contenu (8) |
-| Build production (`npm run build`) | ✅ succès | 20 pages/ressources générées, 7 fiches projets SSG |
+| Tests unitaires (`npm test`) | ✅ 21/21 | 2 fichiers : contact (11), contenu (10) |
+| Build production (`npm run build`) | ✅ succès | 19 pages/ressources générées, 7 fiches projets SSG |
 | Tests API contact | ✅ conformes | 400, 413, 422, 429, 503 avec repli, 405 |
 | Navigation desktop | ✅ 9 pages + 4 fiches contrôlées | HTTP 200, 1 seul `h1`, aucun débordement horizontal |
 | Navigation mobile (390×844) | ✅ 8 pages | Aucun débordement horizontal |
@@ -44,7 +44,7 @@
 ### Build de production
 ```
 ✓ Compiled successfully
-✓ Generating static pages (20/20)
+✓ Generating static pages (19/19)
 ```
 Extrait de la table de routes :
 
@@ -60,7 +60,7 @@ Extrait de la table de routes :
 | `/contact` | Statique | 4,30 kB | 91,6 kB |
 | `/api/contact` | Dynamique | — | — |
 | `/_not-found` | Statique | 138 B | 87,4 kB |
-| `/icon.svg`, `/robots.txt`, `/sitemap.xml` | Statiques | 0 B | — |
+| `/icon.png`, `/robots.txt`, `/sitemap.xml` | Statiques | — | — |
 
 JS partagé : **87,3 kB**. Aucune dépendance 3D, GSAP, Lenis, Motion ou EmailJS dans le bundle final (370 paquets retirés de `node_modules`).
 
@@ -68,7 +68,7 @@ JS partagé : **87,3 kB**. Aucune dépendance 3D, GSAP, Lenis, Motion ou EmailJS
 
 ## 3. Tests unitaires (Vitest)
 
-Commande : `npm test` — **2 fichiers, 19 tests, 19 réussis**.
+Commande : `npm test` — **2 fichiers, 21 tests, 21 réussis**.
 
 ### `tests/contact.test.ts` — 11 tests
 - accepte et normalise un message valide (e-mail en minuscules, champs trimmés) ;
@@ -83,7 +83,7 @@ Commande : `npm test` — **2 fichiers, 19 tests, 19 réussis**.
 - construit un lien `mailto:` prérempli, encodé, avec organisme ;
 - utilise l’adresse de destination fournie.
 
-### `tests/content.test.ts` — 8 tests
+### `tests/content.test.ts` — 10 tests
 - 7 projets aux slugs uniques ;
 - chaque projet possède un statut valide, une maturité, des limites, ≥ 3 métriques, ≥ 3 couches d’architecture ;
 - répartition exacte : 2 productions, 2 démonstrateurs, 3 prototypes ;
@@ -91,7 +91,9 @@ Commande : `npm test` — **2 fichiers, 19 tests, 19 réussis**.
 - tous les médias locaux référencés (CV, captures projets) existent dans `public/` et ne sont pas vides ;
 - le reportage Résidence Le Métropolis pointe vers le bon fichier Google Drive (vue et lecteur intégré), affiche la contrainte 1h30, comporte 4 chapitres, 3 blocs performance et 3 blocs techniques, et plus aucune référence Student Up dans la section audiovisuelle ;
 - aucun numéro de téléphone, aucune chaîne de connexion PostgreSQL, aucune clé `sk-…` ou `npg_…` dans le contenu du site ;
-- aucune métrique marketing non vérifiée d’ECU Master Lab (« 98 % », « 10K », « 45 s ») dans ses métriques.
+- aucune métrique marketing non vérifiée d’ECU Master Lab (« 98 % », « 10K », « 45 s ») dans ses métriques ;
+- la photo de profil (`images/logo/hicham-basr-mark.webp`), l’icône (`icon.png`) et le CV PDF sont présents et non vides ;
+- aucune mention « Disponible à partir de février 2027 », « Paris / Île-de-France », « Île-de-France », « février 2027 », « Localisation » ou « Mobilité » ne subsiste dans le contenu publié.
 
 ---
 
@@ -152,7 +154,7 @@ Outil : **axe-core** (règles `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`), injec
 
 Corrections apportées pendant la phase qualité :
 1. **Contraste** : `--mist-dim` éclairci de `#667389` à `#7f8ca3` (les labels monospace 9–10 px passaient de 3,9–4,17:1 à ≥ 4,5:1 sur les fonds nuit et panneau).
-2. **Nom accessible du logo** : suppression des `aria-label` redondants sur les liens de marque (le texte visible « HB Basr Hicham AI Product Builder » constitue désormais le nom accessible).
+2. **Nom accessible du logo** : suppression des `aria-label` redondants sur les liens de marque (le texte visible « Basr Hicham AI Product Builder » constitue désormais le nom accessible ; la photo du logo est décorative avec `alt=""`).
 3. **Structure de liste** : la frise chronologique de `/a-propos` utilise des `<li>` comme enfants directs de `<ol>` (les `div` de révélation sont à l’intérieur).
 
 Autres garanties vérifiées par revue de code :
@@ -235,3 +237,25 @@ npm run start -- -p 3005
 ```
 
 Les tests navigateur et axe fine-grained ont été exécutés avec le Chromium Playwright présent sur la machine et consignés dans ce rapport ; ils ne sont pas intégrés comme dépendance du projet pour ne pas alourdir le dépôt.
+
+---
+
+## 11. Addendum — mise à jour photo, CV et retrait localisation / disponibilité (15/12/2026, soir)
+
+| Vérification | Résultat |
+|---|---|
+| `npm run typecheck` / `npm run lint` | ✅ 0 erreur, 0 avertissement |
+| `npm test` | ✅ 21/21 (contact 11, contenu 10) |
+| `npm run build` | ✅ 19 pages/ressources générées, 7 fiches SSG |
+| `/`, `/a-propos`, `/contact` — texte affiché | ✅ aucune occurrence de « Disponible à partir de février 2027 », « Paris / Île-de-France », « Île-de-France » ou « février 2027 » ; plus de « HB » visible |
+| Logo photo | ✅ image de profil chargée dans la navbar (96 px) et le footer ; menu mobile contrôlé visuellement |
+| `/icon.png` | ✅ HTTP 200, `image/png`, 50 401 octets |
+| `/cv/CV_Hicham_Basr_AI_Product_Builder.pdf` | ✅ HTTP 200, `application/pdf`, 81 521 octets, 1 page, ancien CV sans mention de localisation |
+| Accessibilité axe-core (`/`, `/a-propos`, `/contact`) | ✅ 0 violation WCAG A/AA |
+| Responsive mobile 390×844 | ✅ `scrollWidth = clientWidth = 390`, menu mobile avec photo |
+| Image Open Graph | ✅ photo de profil intégrée, badge « Portfolio · 2026 », plus de mention de localisation |
+
+**Réserves :**
+- Le fichier `DOSSIE PHOTO CV/cv python.odt` fourni par le propriétaire contient un script Python et non un CV mis en page ; le PDF publié a été régénéré à partir de son contenu, avec retrait de la ligne « Île-de-France, France ». Les écarts de dates avec la frise du site (EURO.DK 2002–2008 vs 2002–2016 ; Bac+2 1996 vs 1995–1997) sont signalés dans `docs/CONTENT_USED.md`.
+- Le dossier source `DOSSIE PHOTO CV/` est conservé intact et ignoré par Git ; seules les versions optimisées (WebP/PNG) sont publiées.
+- Les limites précédentes restent valables (partage public Google Drive à confirmer, clé Resend non fournie, pas de déploiement).

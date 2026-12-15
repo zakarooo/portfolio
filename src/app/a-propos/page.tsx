@@ -12,7 +12,7 @@ const { site, about } = content;
 export const metadata: Metadata = {
   title: "À propos — De l’image au système intelligent",
   description:
-    "Parcours de Basr Hicham : logiciels de gestion, infographie, réalisation audiovisuelle avec Zak Prod, puis conception de produits IA et full-stack. Formation, expériences, disponibilité et CV.",
+    "Parcours de Basr Hicham : logiciels de gestion, infographie, réalisation audiovisuelle avec Zak Prod, puis conception de produits IA et full-stack. Formation, expériences, certifications et CV.",
   alternates: { canonical: "/a-propos" },
 };
 
@@ -35,16 +35,16 @@ export default function AboutPage() {
                 <dd className="text-right font-medium text-white">AI Product Builder</dd>
               </div>
               <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] pb-4">
-                <dt className="text-mist">Localisation</dt>
-                <dd className="text-right text-white">{site.location}</dd>
-              </div>
-              <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] pb-4">
-                <dt className="text-mist">Disponibilité</dt>
-                <dd className="text-right text-white">Février 2027</dd>
-              </div>
-              <div className="flex items-start justify-between gap-4">
                 <dt className="text-mist">Langues</dt>
                 <dd className="text-right text-white">FR natif · EN B1</dd>
+              </div>
+              <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] pb-4">
+                <dt className="text-mist">Formation</dt>
+                <dd className="text-right text-white">Bac+2 — PGIE</dd>
+              </div>
+              <div className="flex items-start justify-between gap-4">
+                <dt className="text-mist">CV</dt>
+                <dd className="text-right text-white">Version PDF</dd>
               </div>
             </dl>
             <a href={site.cvUrl} download className="btn btn-primary mt-6 w-full">

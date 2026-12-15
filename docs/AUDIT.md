@@ -108,3 +108,13 @@ Sans jamais recopier leur contenu : `ecu-master-lab/tous les liens.docx` (chaîn
 ## 6. Conclusion d’audit
 
 Le corpus permet de construire un portfolio crédible, différenciant et honnête autour d’une promesse vérifiable : **concevoir des produits IA dont la vérité métier est contrôlée et dont le stade réel est explicite**. Les éléments qui ne pouvaient pas être prouvés ont été soit écartés, soit requalifiés en prototypes ou en déclarations sourcées, soit signalés comme limites.
+
+---
+
+## 7. Addendum — demandes du propriétaire en date du 15 décembre 2026 (soir)
+
+1. **Retrait de la disponibilité et de la localisation :** les mentions « Disponible à partir de février 2027 » et « Paris / Île-de-France » ont été retirées de toutes les pages, métadonnées, JSON-LD et de l’image Open Graph. Les champs `location`, `mobility`, `availability` ont été supprimés du contenu ; la page Contact n’affiche plus que les langues et le canal de réponse.
+2. **Remplacement du CV :** le CV v5 téléchargeable a été remplacé par l’**ancien CV** fourni dans `DOSSIE PHOTO CV/cv python.odt`. Le fichier source est en réalité un script Python (non un ODT mis en page) contenant les sections de l’ancien CV ; le PDF A4 d’une page a été régénéré à l’identique, sans la ligne de localisation « Île-de-France, France ».
+   - Différences assumées avec la frise du site (conservée telle quelle) : ancien CV EURO.DK **2002–2008** vs site **2002–2016** ; Bac+2 **1996** vs PGIE **1995–1997** ; langues **Français, Arabe, Anglais B1** vs site **Français natif, Anglais B1**.
+3. **Logo photo :** le monogramme « HB » est remplacé par la photo professionnelle du dossier `DOSSIE PHOTO CV` (recadrée au carré) dans la navbar, le menu mobile, le footer, le favicon (`/icon.png`) et l’image Open Graph. Le dossier source `DOSSIE PHOTO CV/` reste intact et est ignoré par Git.
+4. **Contrôles :** 21/21 tests unitaires (dont un test vérifiant l’absence des mentions retirées et la présence des nouveaux médias), build 19 pages/ressources, axe-core 0 violation sur les pages contrôlées.

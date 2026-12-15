@@ -1,22 +1,18 @@
 export const site = {
   name: "Basr Hicham",
   displayName: "Hicham Basr",
-  initials: "HB",
   role: "AI Product Builder",
   roleLine: "Concepteur de solutions IA",
   email: "basrhicham@gmail.com",
   linkedin: "https://www.linkedin.com/in/basr-hicham",
   github: "https://github.com/zakarooo",
-  location: "Paris / Île-de-France",
-  mobility: "Île-de-France",
-  availability: "À partir de février 2027",
   languages: "Français natif · Anglais B1",
   cvUrl: "/cv/CV_Hicham_Basr_AI_Product_Builder.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-vert-ten-va84w6b63v.vercel.app",
   seo: {
     title: "Basr Hicham — AI Product Builder | Concepteur de solutions IA",
     description:
-      "Basr Hicham, AI Product Builder à Paris : conception et développement d’applications IA, d’agents intelligents et de produits full-stack, de l’idée à la mise en production.",
+      "Basr Hicham, AI Product Builder : conception et développement d’applications IA, d’agents intelligents et de produits full-stack, de l’idée à la mise en production.",
     keywords: [
       "Basr Hicham",
       "AI Product Builder",
@@ -45,7 +41,7 @@ export const site = {
   ],
   navCta: { label: "Contact", href: "/contact" },
   hero: {
-    eyebrow: "AI Product Builder · Île-de-France",
+    eyebrow: "AI Product Builder · De l’idée à la production",
     titleTop: "BASR",
     titleBottom: "Hicham",
     role: "AI Product Builder — Concepteur de solutions IA",
@@ -213,12 +209,10 @@ export const site = {
     formNote:
       "Les champs marqués d’un astérisque sont obligatoires. Aucun profil n’est créé, aucune donnée n’est revendue.",
     responseNote: "Réponse directe par e-mail.",
-    availabilityLabel: "Disponibilité",
-    locationLabel: "Localisation",
-    mobilityLabel: "Mobilité",
+    responseLabel: "Réponse",
     languagesLabel: "Langues",
     cvLabel: "CV complet",
-    cvNote: "PDF · 1 page · version de décembre 2026",
+    cvNote: "PDF · 1 page · ancien CV",
     emailLabel: "E-mail",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",

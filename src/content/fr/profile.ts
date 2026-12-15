@@ -85,9 +85,7 @@ export const about = {
   facts: {
     title: "En bref",
     items: [
-      { label: "Localisation", value: "Paris / Île-de-France" },
-      { label: "Mobilité", value: "Île-de-France" },
-      { label: "Disponibilité", value: "À partir de février 2027" },
+      { label: "Rôle", value: "AI Product Builder — Concepteur de solutions IA" },
       { label: "Langues", value: "Français natif · Anglais B1" },
       { label: "Formation", value: "Niveau Bac+2 — Technicien Gestion informatique, PGIE (1995–1997)" },
     ],

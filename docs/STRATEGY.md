@@ -74,7 +74,7 @@ Différenciateurs :
 | `/contact` | Contact | Coordonnées validées, CV, formulaire avec repli e-mail | Convertir sans friction |
 | `/api/contact` | Route API | Validation, anti-spam, rate limiting, envoi Resend ou repli mailto | Sécuriser et rendre le contact fiable |
 | `/sitemap.xml`, `/robots.txt` | SEO technique | Indexation | Visibilité |
-| `/icon.svg`, `/og-image.png` | Identité | Favicon et partage social | Cohérence de marque |
+| `/icon.png`, `/og-image.png` | Identité | Favicon (photo de profil) et partage social | Cohérence de marque |
 
 ### Fiches projets et statuts
 
@@ -118,12 +118,12 @@ Différenciateurs :
 
 ### Expressions cibles
 - **Primaires :** AI Product Builder, Concepteur de solutions IA, AI Agent Developer, Développeur d’applications IA, Agents intelligents, Automatisation IA.
-- **Secondaires :** Développement Full-Stack, Solutions numériques, Production d’applications IA, Mastra, MCP, RAG, Next.js, PostgreSQL / Neon, portfolio AI Product Builder Paris.
+- **Secondaires :** Développement Full-Stack, Solutions numériques, Production d’applications IA, Mastra, MCP, RAG, Next.js, PostgreSQL / Neon, portfolio AI Product Builder.
 - **Longue traîne appuyée par les fiches :** « tuteur IA vérifié par le serveur », « RAG juridique multilingue », « serveur MCP immobilier », « analyse ECU IA », « projet Mastra Next.js ».
 
 ### Métadonnées
 - **Titre global :** `Basr Hicham — AI Product Builder | Concepteur de solutions IA`
-- **Description :** « Basr Hicham, AI Product Builder à Paris : conception et développement d’applications IA, d’agents intelligents et de produits full-stack, de l’idée à la mise en production. »
+- **Description :** « Basr Hicham, AI Product Builder : conception et développement d’applications IA, d’agents intelligents et de produits full-stack, de l’idée à la mise en production. »
 - **Template de titres :** `%s · Basr Hicham`, avec titres spécifiques par page et par projet.
 - **Open Graph / Twitter :** image 1200×630 `public/og-image.png`, `fr_FR`, carte grand format.
 - **Canonical :** chaque page déclare son URL relative via `metadataBase` (`NEXT_PUBLIC_SITE_URL`).

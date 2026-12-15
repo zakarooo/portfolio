@@ -79,9 +79,10 @@ src/
 │   └── index.ts          # Registre de langues (architecture FR → EN)
 └── lib/contact.ts        # Validation, construction d'e-mail, échappement, mailto
 public/
-├── cv/                   # CV v5 (PDF)
+├── cv/                   # Ancien CV (PDF)
 ├── images/projects/      # Captures WebP des projets
-├── icon.svg, og-image.png
+├── images/logo/          # Photo de profil utilisée comme logo
+├── icon.png, og-image.png
 docs/                     # Audit, stratégie, design, contenus, tests, déploiement
 tests/                    # Tests Vitest (contact, intégrité du contenu)
 ```
