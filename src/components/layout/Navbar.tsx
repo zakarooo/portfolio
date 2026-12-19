@@ -214,7 +214,7 @@ export default function Navbar() {
             basrhicham@gmail.com
           </a>
           <a
-            href="https://www.linkedin.com/in/basr-hicham"
+            href="https://www.linkedin.com/in/basr-hicham-8a2501170/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-cyan"

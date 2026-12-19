@@ -4,7 +4,7 @@ export const site = {
   role: "AI Product Builder",
   roleLine: "Concepteur de solutions IA",
   email: "basrhicham@gmail.com",
-  linkedin: "https://www.linkedin.com/in/basr-hicham",
+  linkedin: "https://www.linkedin.com/in/basr-hicham-8a2501170/",
   github: "https://github.com/zakarooo",
   languages: "Français natif · Anglais B1",
   cvUrl: "/cv/CV_Hicham_Basr_AI_Product_Builder.pdf",
@@ -188,7 +188,7 @@ export const site = {
         links: [
           { label: "Méthode", href: "/methode" },
           { label: "Contact", href: "/contact" },
-          { label: "LinkedIn", href: "https://www.linkedin.com/in/basr-hicham" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/basr-hicham-8a2501170/" },
           { label: "GitHub", href: "https://github.com/zakarooo" },
         ],
       },

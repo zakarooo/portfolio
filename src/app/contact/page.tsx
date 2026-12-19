@@ -32,7 +32,7 @@ export default function ContactPage() {
     {
       icon: LinkedinIcon,
       label: contactPage.linkedinLabel,
-      value: "linkedin.com/in/basr-hicham",
+      value: "linkedin.com/in/basr-hicham-8a2501170",
       href: site.linkedin,
       external: true,
     },
