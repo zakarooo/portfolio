@@ -8,7 +8,7 @@ export const site = {
   github: "https://github.com/zakarooo",
   languages: "Français natif · Anglais B1",
   cvUrl: "/cv/CV_Hicham_Basr_AI_Product_Builder.pdf",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-vert-ten-va84w6b63v.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://hicham-basr.vercel.app",
   seo: {
     title: "Basr Hicham — AI Product Builder | Concepteur de solutions IA",
     description:
