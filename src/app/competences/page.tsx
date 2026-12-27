@@ -192,7 +192,7 @@ export default function SkillsPage() {
         title="La meilleure preuve reste"
         accent="le produit livré."
         text="Explorez les fiches projets : contexte, architecture, arbitrages, résultats vérifiables et limites de chaque réalisation."
-        primary={{ label: "Voir les 7 projets", href: "/projets" }}
+        primary={{ label: "Voir les 8 projets", href: "/projets" }}
         secondary={{ label: "Parlons de votre besoin", href: "/contact" }}
       />
     </>

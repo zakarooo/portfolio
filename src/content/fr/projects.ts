@@ -244,6 +244,148 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "meteo-orpin",
+    name: "Météo Orpin",
+    category: "Data Science · Météorologie",
+    year: "2026",
+    period: "2026",
+    status: "production",
+    statusLabel: "En production",
+    maturity: "Application en production — déploiement public Vercel, API validées, 68 tests automatisés et CI verte",
+    tagline: "Un poste d’analyse météorologique qui dit aussi ce qu’il ne fait pas.",
+    summary:
+      "Poste d’analyse météorologique en thème sombre : séries historiques Open-Meteo, statistiques descriptives, prévisions à 10 jours, cartographie, écarts statistiques documentés et exports HTML / CSV.",
+    role: "Conception produit, architecture, développement full-stack, audit qualité et mise en production",
+    featured: false,
+    visual: {
+      src: "/images/projects/meteo-orpin.webp",
+      alt: "Capture de la vue d’ensemble de Météo Orpin : thème sombre, navigation latérale et huit indicateurs météorologiques",
+      caption: "Vue d’ensemble — Antananarivo, capture de l’application en production le 27 décembre 2026.",
+    },
+    links: [
+      { label: "Voir l’application en production", href: "https://meteo-orpin.vercel.app/", kind: "live" },
+      { label: "Code source (GitHub)", href: "https://github.com/zakarooo/meteo", kind: "code" },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Recharts", "Leaflet", "Zod", "Vitest", "GitHub Actions", "Vercel"],
+    context: [
+      "Un analyste, un ingénieur environnemental ou un décideur a besoin de lire une série météorologique sans se demander si le graphique raconte la même chose que les données : unités, périodes, source, prévisions et limites doivent être explicites.",
+      "Météo Orpin est parti d’un tableau de bord plus démonstratif que rigoureux. Un audit technique et produit a montré l’écart entre les promesses affichées — indice de confiance en pourcentage, fan chart non calibré, rapport mentionnant des méthodes inexistantes — et les calculs réels, purement descriptifs. Le projet a été reconstruit autour d’une règle simple : n’afficher que ce qui est mesuré.",
+    ],
+    objective:
+      "Transformer une vitrine de démonstration en véritable poste de travail météorologique : lisible en moins de cinq secondes, dense, honnête sur ses méthodes, avec des calculs testés, des API vérifiées et des exports réutilisables — sans inventer de valeur ni de méthode.",
+    solution: [
+      "Le front est devenu un espace de travail en thème sombre avec huit vues — vue d’ensemble, analyse, prévisions, historique climatique, cartographie, anomalies, rapports, paramètres — et une barre supérieure qui situe en permanence la localisation, la période, la source, l’heure d’actualisation et l’état des données. Chaque variable a son propre graphique (jamais de superposition), avec unité, légende, infobulle, tableau accessible et, en option, tendance linéaire, moyenne mobile et comparaison à la période précédente.",
+      "Les statistiques sont calculées par des fonctions pures : moyenne, médiane, écart-type, variance, minimum, maximum, régression linéaire par moindres carrés avec R², moyenne mobile, seuils σ et complétude. Les prévisions à 10 jours sont celles d’Open-Meteo, reproduites telles quelles ; les écarts détectés sont présentés comme des anomalies statistiques, avec valeur, moyenne, seuil et limites, jamais comme des alertes officielles.",
+      "Côté serveur, trois routes proxy Open-Meteo valident leurs entrées avec Zod (coordonnées bornées, dates réelles, période limitée à cinq ans), encodent l’URL avec URLSearchParams, mettent en cache les réponses et propagent les erreurs en 400, 404, 429, 502 ou 504. Le rapport HTML exportable décrit la méthodologie réellement appliquée et ses limites ; les données journalières sortent aussi en CSV.",
+    ],
+    features: [
+      {
+        title: "Vue d’ensemble lisible en cinq secondes",
+        description:
+          "Température, ressenti, humidité, pression, vent avec direction et rafales, précipitations, UV et visibilité : valeur, unité et contexte. Une donnée absente affiche « — », jamais une valeur inventée.",
+      },
+      {
+        title: "Analyse par variable, sans superposition",
+        description:
+          "Quatre graphiques dédiés avec unité, légende, infobulle et tableau de données accessible ; plages 24 h, 7 j, 30 j, 90 j et période complète ; comparaison à la période précédente.",
+      },
+      {
+        title: "Statistiques descriptives, sans fausse prédiction",
+        description:
+          "Moyenne, médiane, σ, variance, min/max, régression linéaire (pente, R²) et moyenne mobile, chacun avec sa période. Les prévisions Open-Meteo sont reproduites telles quelles, sans bande d’incertitude inventée.",
+      },
+      {
+        title: "Anomalies encadrées et expliquées",
+        description:
+          "Seuils k·σ (1,5 σ température et pluie, 2 σ vent) ; chaque ligne donne valeur observée, moyenne, seuil, écart et priorité ; la méthode, ses limites et la distinction avec une alerte officielle sont affichées.",
+      },
+      {
+        title: "API durcies et testées",
+        description:
+          "Validation Zod, encodage URLSearchParams, cache (10 min, 1 h, 24 h), rate limiting et statuts explicites ; 68 tests Vitest dont 13 sur les routes.",
+      },
+      {
+        title: "Rapports et exports vérifiables",
+        description:
+          "Rapport HTML (méthodologie, ce que l’application ne fait pas, traçabilité) et export CSV des données journalières ; préférences et analyses récentes conservées en localStorage.",
+      },
+    ],
+    architectureIntro:
+      "Un poste d’analyse se joue sur trois frontières : la validation des données qui entrent, la transparence des calculs et la lisibilité de ce qui sort. Les couches ci-dessous reprennent l’organisation réelle du dépôt public.",
+    architecture: [
+      {
+        label: "Interface",
+        title: "Next.js 16 · React 19 · Tailwind CSS 4",
+        items: ["Espace de travail 8 vues", "Recharts + Leaflet chargés à la demande", "Tableaux accessibles", "Thème sombre unique"],
+      },
+      {
+        label: "Application",
+        title: "Route Handlers · Zod · Cache",
+        items: ["Proxys geocoding / archive / forecast", "Validation Zod + URLSearchParams", "Cache 10 min / 1 h / 24 h", "Rate limiting 30–60 req/min"],
+      },
+      {
+        label: "Domaine",
+        title: "Statistiques descriptives pures",
+        items: ["Moyenne, médiane, σ, variance", "Régression linéaire OLS + R²", "Moyenne mobile, seuils σ", "Complétude des séries"],
+      },
+      {
+        label: "Données",
+        title: "Open-Meteo · sans clé API",
+        items: ["Archive ERA5 / ERA5-Land", "Forecast 10 jours", "Géocodage", "localStorage (préférences, analyses récentes)"],
+      },
+      {
+        label: "Qualité & exploitation",
+        title: "Vitest · GitHub Actions · Docker · Vercel",
+        items: ["68 tests unitaires et API", "npm audit : 0 vulnérabilité", "CI : typecheck, lint, test, build", "Image Docker standalone"],
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Un rapport affirmait des méthodes inexistantes (inférence bayésienne, validation croisée, corrélation spatiale).",
+        response:
+          "Audit complet, suppression des affirmations, réécriture du rapport et des textes pour ne décrire que ce qui est calculé. Des tests verrouillent l’absence de ces promesses et l’échappement HTML des données.",
+      },
+      {
+        challenge: "Un indice de confiance en pourcentage et un fan chart non calibrés donnaient une fausse précision.",
+        response:
+          "L’indice est devenu la dispersion observée (σ), sans pourcentage ; la bande ±σ est limitée à l’historique et aucune incertitude n’est dessinée sur les prévisions.",
+      },
+      {
+        challenge: "Les routes API renvoyaient HTTP 200 sur des entrées invalides et concaténaient l’URL upstream.",
+        response:
+          "Schémas Zod, URLSearchParams, timeouts et statuts 400 / 404 / 429 / 502 / 504, cache et rate limiting ; 13 tests de routes couvrent les cas nominaux et d’erreur.",
+      },
+      {
+        challenge: "Des heures locales Open-Meteo étaient interprétées dans le fuseau du navigateur, décalant jours et heures.",
+        response:
+          "Formatage « wall-clock » des chaînes de l’API, dates par défaut calculées en fuseau local et tests dédiés aux fuseaux décalés.",
+      },
+      {
+        challenge: "Un premier front spectaculaire (landing 3D, scroll GSAP/Lenis) retardait l’information.",
+        response:
+          "Refonte complète en poste de travail dense ; la landing et les dépendances 3D / animation ont été retirées, les vues lourdes (graphiques, carte) sont chargées à la demande.",
+      },
+    ],
+    metrics: [
+      { value: "68", label: "tests automatisés", note: "Vitest : domaine, rapport, schémas, rate limit et 13 tests de routes API" },
+      { value: "0", label: "vulnérabilité npm", note: "npm audit après passage à Next.js 16.5.3 et retrait des dépendances inutilisées" },
+      { value: "8", label: "vues d’analyse", note: "Vue d’ensemble, analyse, prévisions, historique, carte, anomalies, rapports, paramètres" },
+      { value: "5 ans", label: "profondeur historique", note: "Archive Open-Meteo, plage bornée par la validation serveur" },
+    ],
+    verification:
+      "Contrôle du 27 décembre 2026 : https://meteo-orpin.vercel.app répond en HTTP 200 ; une latitude invalide renvoie 400, une ville inconnue 404, le healthcheck /api répond status=ok. CI GitHub Actions verte sur le commit 06282eb (typecheck, lint, 68 tests, build) et npm audit ne remonte aucune vulnérabilité.",
+    limits: [
+      "Statistiques descriptives uniquement : la tendance linéaire dépend de la fenêtre choisie et n’est pas désaisonnalisée ; les seuils σ ne tiennent pas compte de la saisonnalité.",
+      "Les prévisions sont celles d’Open-Meteo, reproduites telles quelles ; aucune incertitude n’est calculée par l’application.",
+      "L’historique provient de la réanalyse ERA5 / ERA5-Land (grille d’environ 9 à 25 km), pas de stations locales.",
+      "Pas de comptes ni de base de données : préférences et analyses récentes restent dans le localStorage du navigateur ; le rate limiting est en mémoire, à l’échelle d’une instance.",
+      "Les scores Lighthouse ne sont pas documentés dans le dépôt et la carte dépend d’un fond tiers CARTO / OpenStreetMap.",
+      "Le dépôt conserve la documentation d’audit antérieure à la refonte et quelques composants d’interface shadcn non utilisés.",
+    ],
+    disclaimer:
+      "Projet personnel et indépendant. Les données proviennent d’Open-Meteo ; l’application n’émet aucune alerte météorologique officielle et n’est affiliée à aucun service météorologique.",
+  },
+  {
     slug: "ecu-master-lab",
     name: "ECU Master Lab",
     category: "Automobile · Analyse de données",
@@ -713,8 +855,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "uxello-field-control",
-    name: "UXELLO Field Control",
+    slug: "vision-field-control",
+    name: "Vision Field Control",
     category: "Prototype métier · Sécurité incendie",
     year: "2026",
     period: "2026",
@@ -728,7 +870,7 @@ export const projects: Project[] = [
     featured: false,
     visual: {
       blueprint: {
-        code: "UFC / PROTOTYPE",
+        code: "VFC / PROTOTYPE",
         title: "Contrôle terrain des interventions SSI",
         subtitle: "Rôles · Checklists · Anomalies · Rapports signés · Journal d’audit",
         cells: [
@@ -744,7 +886,7 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "PostgreSQL", "RBAC", "Rapports PDF signés", "QR code", "Tests unitaires / intégration / e2e"],
     context: [
       "Le suivi d’interventions de sécurité incendie exige de savoir qui a fait quoi, quand, avec quelle preuve et quelle suite a été donnée à une anomalie. Un simple formulaire partagé ne suffit pas : il faut des rôles, des validations et une piste d’audit.",
-      "UXELLO Field Control est un prototype métier personnel conçu pour structurer ce processus, de la checklist terrain jusqu’au rapport signé et à l’action corrective.",
+      "Vision Field Control est un prototype métier personnel conçu pour structurer ce processus, de la checklist terrain jusqu’au rapport signé et à l’action corrective.",
     ],
     objective:
       "Définir et outiller un flux fiable de contrôle terrain : rôles et permissions, checklists, équipements, interventions, anomalies, actions correctives, preuves et rapports.",
@@ -821,10 +963,10 @@ export const projects: Project[] = [
     limits: [
       "Prototype non publié et non commercialisé : aucune démonstration publique n’est proposée.",
       "Toutes les caractéristiques techniques sont déclaratives (CV) et n’ont pas pu être vérifiées sur un dépôt ou une application.",
-      "Aucune affiliation, partenariat, validation ou utilisation par VINCI Energies ou Uxello n’est revendiquée. Le nom du prototype est un simple intitulé de travail.",
+      "Aucune affiliation, partenariat, validation ou utilisation par une entreprise ou une marque existante n’est revendiquée. Le nom du prototype est un simple intitulé de travail.",
     ],
     disclaimer:
-      "Projet personnel de prototype. Aucune affiliation, partenariat ou validation officielle avec VINCI Energies ou Uxello n’est revendiquée.",
+      "Projet personnel de prototype. Aucune affiliation, partenariat ou validation officielle avec une entreprise ou une marque existante n’est revendiquée.",
   },
 ];
 

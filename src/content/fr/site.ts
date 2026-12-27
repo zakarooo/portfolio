@@ -127,8 +127,8 @@ export const site = {
       eyebrow: "02 — Projets sélectionnés",
       title: "Des produits réels, à leur stade réel.",
       intro:
-        "Deux applications en production, deux démonstrateurs en ligne, trois prototypes. Chaque fiche distingue ce qui est livré, testé et ce qui reste à valider.",
-      cta: "Voir les 7 projets",
+        "Trois applications en production, deux démonstrateurs en ligne, trois prototypes. Chaque fiche distingue ce qui est livré, testé et ce qui reste à valider.",
+      cta: "Voir les 8 projets",
     },
     audiovisualTeaser: {
       eyebrow: "03 — Image & récit",

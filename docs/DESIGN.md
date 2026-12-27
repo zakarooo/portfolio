@@ -80,7 +80,7 @@ Principes :
 | `Reveal` | `src/components/ui/Reveal.tsx` | Apparition douce au scroll via `IntersectionObserver`, délai paramétrable, respect de `prefers-reduced-motion`, fallback `noscript` |
 | `StatusPill` | `src/components/ui/StatusPill.tsx` | Badge de statut (production / démonstrateur / prototype), fond nuit pour rester lisible sur les captures |
 | `ProjectCard` | `src/components/ui/ProjectCard.tsx` | Carte projet : visuel ou blueprint, statut, catégorie, titre, résumé, stack, CTA |
-| `ProjectBlueprint` | `src/components/ui/ProjectBlueprint.tsx` | Visuel de principe original pour les projets sans capture (Smart Bien Maroc, UXELLO, ECU) |
+| `ProjectBlueprint` | `src/components/ui/ProjectBlueprint.tsx` | Visuel de principe original pour les projets sans capture (Smart Bien Maroc, Vision Field Control, ECU) |
 | `ArchitectureFlow` | `src/components/ui/ArchitectureFlow.tsx` | Schéma en couches textuel : label, titre, technologies |
 | `CtaBand` | `src/components/ui/CtaBand.tsx` | Bandeau de conversion avec double CTA |
 | `SmartLink` | `src/components/ui/SmartLink.tsx` | Lien interne Next.js ou externe sécurisé (`noopener noreferrer`) |
@@ -142,6 +142,6 @@ Vérifié sur 1440×900 et 390×844 : `scrollWidth === clientWidth` sur toutes l
 | Instrument Serif | Google Fonts (dépôt officiel) | Auto-hébergée, licence `InstrumentSerif-OFL.txt` incluse | SIL OFL |
 | Photo de profil (logo, favicon, OG) | `DOSSIE PHOTO CV/WhatsApp Image 2026-11-27 at 16.48.51 (3).jpeg` | Recadrage portrait 3:4 pour le logo (WebP 360×480), cadre portrait 33×44 px dans la navbar et 36×48 px dans le footer, cadre portrait 168×224 intégré à l’icône PNG 256×256, miniature portrait 46×60 dans l’OG | Remplace le monogramme « HB » dans la navbar, le menu mobile, le footer, le favicon et l’image de partage |
 | Ancien CV PDF | `DOSSIE PHOTO CV/cv python.odt` (script Python contenant l’ancien CV) | Régénéré en PDF A4 une page, sans la mention de localisation | Téléchargeable depuis le site |
-| Blueprints Smart Bien Maroc, UXELLO, ECU | Création originale dans le code | SVG/CSS | Mention « schéma de principe » |
+| Blueprints Smart Bien Maroc, Vision Field Control, ECU | Création originale dans le code | SVG/CSS | Mention « schéma de principe » |
 
 Aucune image générée n’est présentée comme une capture réelle. Aucune archive audiovisuelle absente n’est simulée.

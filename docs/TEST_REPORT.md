@@ -68,7 +68,7 @@ JS partagé : **87,3 kB**. Aucune dépendance 3D, GSAP, Lenis, Motion ou EmailJS
 
 ## 3. Tests unitaires (Vitest)
 
-Commande : `npm test` — **2 fichiers, 21 tests, 21 réussis**.
+Commande : `npm test` — **2 fichiers, 22 tests, 22 réussis** (mise à jour du 27 décembre 2026, ajout de Météo Orpin).
 
 ### `tests/contact.test.ts` — 11 tests
 - accepte et normalise un message valide (e-mail en minuscules, champs trimmés) ;
@@ -83,11 +83,12 @@ Commande : `npm test` — **2 fichiers, 21 tests, 21 réussis**.
 - construit un lien `mailto:` prérempli, encodé, avec organisme ;
 - utilise l’adresse de destination fournie.
 
-### `tests/content.test.ts` — 10 tests
-- 7 projets aux slugs uniques ;
+### `tests/content.test.ts` — 11 tests
+- 8 projets aux slugs uniques ;
 - chaque projet possède un statut valide, une maturité, des limites, ≥ 3 métriques, ≥ 3 couches d’architecture ;
-- répartition exacte : 2 productions, 2 démonstrateurs, 3 prototypes ;
-- UXELLO contient un avertissement d’absence d’affiliation avec VINCI Energies et Uxello ;
+- répartition exacte : 3 productions, 2 démonstrateurs, 3 prototypes ;
+- Vision Field Control contient un avertissement d’absence d’affiliation avec une entreprise ou une marque existante ;
+- Météo Orpin est documenté en production avec ses liens (application en ligne, code source) et ses limites (statistiques descriptives, aucune incertitude calculée, données Open-Meteo) ;
 - tous les médias locaux référencés (CV, captures projets) existent dans `public/` et ne sont pas vides ;
 - le reportage Résidence Le Métropolis pointe vers le bon fichier Google Drive (vue et lecteur intégré), affiche la contrainte 1h30, comporte 4 chapitres, 3 blocs performance et 3 blocs techniques, et plus aucune référence Student Up dans la section audiovisuelle ;
 - aucun numéro de téléphone, aucune chaîne de connexion PostgreSQL, aucune clé `sk-…` ou `npg_…` dans le contenu du site ;
@@ -126,10 +127,10 @@ Route : `POST /api/contact` (`runtime = nodejs`, dynamique).
 ### Interactions
 | Scénario | Résultat |
 |---|---|
-| Filtre Projets — « Tous les projets » | 7 fiches affichées |
+| Filtre Projets — « Tous les projets » | 8 fiches affichées (7 avant l’ajout de Météo Orpin) |
 | Filtre Projets — « Prototypes » | 3 fiches affichées |
-| Filtre Projets — « En production » | 2 fiches affichées |
-| Retour « Tous les projets » | 7 fiches, région `aria-live` : « 7 projets affichés. » |
+| Filtre Projets — « En production » | 3 fiches affichées (2 avant l’ajout de Météo Orpin) |
+| Retour « Tous les projets » | 8 fiches, région `aria-live` : « 8 projets affichés. » |
 | Menu mobile — ouverture | `aria-expanded="true"`, `body overflow: hidden`, 10 liens visibles |
 | Menu mobile — touche Échap | `aria-expanded="false"`, scroll restauré |
 | Menu mobile — clic sur « Projets » | navigation vers `/projets`, scroll restauré |
@@ -218,7 +219,7 @@ Strict-Transport-Security: max-age=63072000; includeSubDomains
 1. **Envoi réel du formulaire :** non testé de bout en bout faute de clé Resend. Sans configuration, le formulaire ne prétend pas envoyer : il affiche un message honnête et propose un e-mail prérempli. Une fois Resend configuré, un test réel doit être effectué (voir `docs/DEPLOYMENT.md`).
 2. **Lighthouse :** l’exécution locale de Lighthouse 13.4 a échoué sur la trace de navigation (`NO_NAVSTART`) avec le Chromium disponible ; les catégories accessibilité/best-practices/SEO étaient à 100 mais la performance n’a pas pu être mesurée. Les métriques de poids, bundle et temps locaux du § 8 sont fournies à titre indicatif ; un audit Lighthouse sur preview déployée est recommandé.
 3. **LinkedIn :** le profil `linkedin.com/in/basr-hicham` provient du CV v5 ; LinkedIn répond 405 aux requêtes HEAD automatisées, donc le contenu du profil n’a pas été inspecté.
-4. **Sources déclaratives :** UXELLO repose uniquement sur le CV v5 ; certaines métriques Student Up (71 128 lignes, 201 fichiers) sont celles de l’étude de cas publique et diffèrent légèrement du relevé local du 15/12.
+4. **Sources déclaratives :** Vision Field Control repose uniquement sur le CV v5 ; certaines métriques Student Up (71 128 lignes, 201 fichiers) sont celles de l’étude de cas publique et diffèrent légèrement du relevé local du 15/12.
 5. **Contenus non disponibles :** pas de photo professionnelle, pas d’archives audiovisuelles historiques dans le corpus ; ils ne sont pas simulés. Le reportage Le Métropolis pointe vers un fichier Google Drive non accessible anonymement au moment du test (page de connexion Google) : le partage public doit être activé par le propriétaire. La fiche technique mentionne aussi « 2H chrono » en contradiction avec « 1h30 chrono » : le site affiche 1h30.
 6. **Non exécuté volontairement :** aucune fusion dans `main`, aucun push, aucune Pull Request créée, aucun déploiement Vercel, aucune publication — conformément à la consigne de gouvernance.
 

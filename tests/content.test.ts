@@ -6,8 +6,8 @@ import { content } from "@/content";
 const publicDir = path.resolve(__dirname, "..", "public");
 
 describe("intégrité du contenu", () => {
-  it("publie sept projets avec des slugs uniques", () => {
-    expect(content.projects).toHaveLength(7);
+  it("publie huit projets avec des slugs uniques", () => {
+    expect(content.projects).toHaveLength(8);
     const slugs = content.projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
@@ -27,18 +27,30 @@ describe("intégrité du contenu", () => {
       acc[project.status] = (acc[project.status] ?? 0) + 1;
       return acc;
     }, {});
-    expect(counts.production).toBe(2);
+    expect(counts.production).toBe(3);
     expect(counts.demo).toBe(2);
     expect(counts.prototype).toBe(3);
   });
 
-  it("ne revendique aucune affiliation officielle pour UXELLO", () => {
-    const uxello = content.projects.find((project) => project.slug === "uxello-field-control");
-    expect(uxello).toBeTruthy();
-    const disclaimer = `${uxello?.disclaimer ?? ""} ${(uxello?.limits ?? []).join(" ")}`.toLowerCase();
+  it("documente Météo Orpin comme une application en production, avec ses limites", () => {
+    const meteo = content.projects.find((project) => project.slug === "meteo-orpin");
+    expect(meteo).toBeTruthy();
+    expect(meteo?.status).toBe("production");
+    expect(meteo?.links.map((link) => link.kind)).toEqual(["live", "code"]);
+    expect(meteo?.links[0].href).toBe("https://meteo-orpin.vercel.app/");
+    expect(meteo?.links[1].href).toBe("https://github.com/zakarooo/meteo");
+    const limits = (meteo?.limits ?? []).join(" ").toLowerCase();
+    expect(limits).toContain("descriptives");
+    expect(limits).toContain("aucune incertitude");
+    expect(limits).toContain("open-meteo");
+  });
+
+  it("ne revendique aucune affiliation officielle pour Vision Field Control", () => {
+    const project = content.projects.find((item) => item.slug === "vision-field-control");
+    expect(project).toBeTruthy();
+    const disclaimer = `${project?.disclaimer ?? ""} ${(project?.limits ?? []).join(" ")}`.toLowerCase();
     expect(disclaimer).toContain("aucune affiliation");
-    expect(disclaimer).toContain("vinci energies");
-    expect(disclaimer).toContain("uxello");
+    expect(disclaimer).not.toContain("uxello");
   });
 
   it("pointe vers des médias et un CV réellement présents dans public/", () => {

@@ -82,11 +82,12 @@ Différenciateurs :
 |---|---|---|
 | Student Up | En production | Site 200 + health check OK + étude de cas publique |
 | DroitSéjour | En production | Site 200 + QA interne + code et 15 specs E2E |
+| Météo Orpin | En production | Application Vercel 200 + dépôt public + CI verte (68 tests) |
 | ECU Master Lab | Démonstrateur en ligne | Frontend 200 + dépôt MIT ; backend santé 404 |
 | Immobilier Éco-Report | Démonstrateur en ligne | Landing 200 + 159 tests backend + CI |
 | Smart Bien Maroc | Prototype | Audit interne 12/08/2026 ; local, non déployé |
 | MIHOB | Prototype | Export local servi + dépôt public ; pas de SaaS |
-| UXELLO Field Control | Prototype | Déclaration CV v5 uniquement ; non publié |
+| Vision Field Control | Prototype | Déclaration CV v5 uniquement ; non publié |
 
 ---
 
@@ -96,7 +97,7 @@ Différenciateurs :
 1. **Traçabilité :** chaque fait chiffré est rattaché à une source datée (document, dépôt, contrôle en ligne) ou présenté comme déclaratif.
 2. **Statut explicite :** aucun prototype n’est appelé « produit » ou « en production ».
 3. **Minimisation :** pas de téléphone sur les pages, pas de secrets, pas de captures internes, pas de données de clients ; le mobile reste uniquement dans le CV PDF.
-4. **Séparation des responsabilités :** les affiliations ne sont jamais suggérées. UXELLO est accompagné d’un avertissement explicite.
+4. **Séparation des responsabilités :** les affiliations ne sont jamais suggérées. Vision Field Control est accompagné d’un avertissement explicite.
 5. **Fraîcheur :** les chiffres temporels sont datés (« contrôle du 15 décembre 2026 », « étude de cas publique, décembre 2026 »). Une revue trimestrielle est recommandée.
 6. **Droits :** captures de sites réalisées pour le portfolio à partir des interfaces publiques du propriétaire ; film Student Up issu du dossier source ; polices Geist et Instrument Serif sous licence OFL.
 
@@ -165,6 +166,6 @@ Différenciateurs :
 | Sur-promesse perçue | Statuts et limites visibles sur chaque carte et fiche |
 | Formulaire non délivré | Repli mailto prérempli systématique ; Resend recommandé en production |
 | Chiffres perçus comme datés | Dates de contrôle et de source systématiques ; revue trimestrielle |
-| Confusion UXELLO / marque existante | Avertissement d’absence d’affiliation répété (limites + encart dédié) |
+| Confusion Vision Field Control / marque existante | Avertissement d’absence d’affiliation répété (limites + encart dédié) |
 | Absence de photo / d’archives audiovisuelles | Identité typographique assumée, film réel, archives annoncées sur demande |
 | Dépendance à un domaine inconnu | `NEXT_PUBLIC_SITE_URL` obligatoire au déploiement |

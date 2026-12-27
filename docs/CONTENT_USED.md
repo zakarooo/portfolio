@@ -38,6 +38,12 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 - **Publié :** 3 pays (FR, ES, IT) ; 4 langues FR/IT/ES/AR avec RTL ; 511 clés par langue ; RAG Mistral + sources en ligne + repli local ; PDF arabe Amiri (shaping/bidi TS) ; Lemon Squeezy + webhook ; NextAuth, propriété des dossiers, RBAC admin ; rate limiting, CSRF ; 56/56 tests Vitest ; 15 suites Playwright ; QA interne 8,4/10 ; limites (outil informatif, OCR inutilisé, migration proxy, warnings lint, health 404).
 - **Réserve :** README du dépôt obsolète sur certaines fonctionnalités ; ne pas reprendre ses mentions « évolutions futures » comme des manques.
 
+### Météo Orpin — En production
+- **Sources :** dépôt public `zakarooo/meteo` (code, `README.md`, dossier `docs/` d’audit, 68 tests Vitest, workflow GitHub Actions), contrôles HTTP du 27/12/2026 (application `https://meteo-orpin.vercel.app`, routes API, CI sur le commit `06282eb`), capture de la vue d’ensemble le 27/12/2026.
+- **Publié :** poste d’analyse météorologique en thème sombre (8 vues : vue d’ensemble, analyse, prévisions, historique climatique, cartographie, anomalies, rapports, paramètres) ; données Open-Meteo (archive ERA5 / ERA5-Land, prévisions 10 jours, géocodage) ; statistiques descriptives (moyenne, médiane, σ, variance, régression linéaire OLS + R², moyenne mobile, seuils σ, complétude) ; API validées par Zod, cache et rate limiting ; rapport HTML et export CSV ; 68 tests, 0 vulnérabilité npm, CI verte.
+- **Limites publiées :** statistiques descriptives non désaisonnalisées ; prévisions Open-Meteo reproduites telles quelles, sans incertitude calculée ; historique de réanalyse (pas de stations locales) ; pas de comptes (préférences en `localStorage`), rate limiting en mémoire ; scores Lighthouse non documentés.
+- **Écarté après audit :** indice de confiance en pourcentage, fan chart non calibré, mentions d’inférence bayésienne, de validation croisée et de corrélation spatiale — supprimés du produit et du rapport lors de la refonte.
+
 ### ECU Master Lab — Démonstrateur en ligne
 - **Sources :** `ecu-master-lab/README.md`, arborescence backend/frontend, scripts de test, `tous les liens.docx` (URLs uniquement, **sans** les identifiants), API GitHub (licence MIT), contrôle HTTP du 15/12/2026.
 - **Publié :** moteur d’analyse modulaire (format, processeur, mémoire, maps, checksums, A2L, DAMOS), routes v1/v2/v3, Mistral en assistance, workflow expert, admin, 4 formats BIN/HEX/ORI/FRF, 2 specs E2E, dépôt MIT, 6 modules de test backend.
@@ -57,9 +63,9 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 - **Sources :** `Desktop/mihob` (README, package.json, pages `src/app`, logique `micro-entreprise.ts`, store, PDF, Tauri, historique Git), export statique `out/` servi localement le 15/12/2026, dépôt public `zakarooo/mihob`.
 - **Publié :** 15 vues métier, devis/factures, paiements, livre des recettes, déclaration URSSAF (calcul vente/service), PDF jsPDF/AutoTable, PWA + Tauri 2, CI mobile, dépôt public ; limites local-first, pas de backend, pas de sync, pas de certification comptable.
 
-### UXELLO Field Control — Prototype déclaratif
+### Vision Field Control — Prototype déclaratif
 - **Source unique :** CV v5 (décembre 2026).
-- **Publié :** RBAC 10 rôles, 2 rôles PostgreSQL à privilèges séparés, 3 environnements, rapports PDF signés + QR, journal d’audit chaîné, tests unitaires/intégration/e2e ; **avertissement d’absence d’affiliation avec VINCI Energies et Uxello**.
+- **Publié :** RBAC 10 rôles, 2 rôles PostgreSQL à privilèges séparés, 3 environnements, rapports PDF signés + QR, journal d’audit chaîné, tests unitaires/intégration/e2e ; **avertissement d’absence d’affiliation avec une entreprise ou une marque existante**.
 - **Non publié :** aucune capture, aucun lien, aucune démonstration.
 - **À vérifier :** toutes les caractéristiques techniques sont déclaratives ; aucun dépôt local identifié.
 
@@ -143,7 +149,7 @@ Ce document liste ce qui a été publié, d’où cela provient, et ce qui a ét
 2. **Domaine :** définir `NEXT_PUBLIC_SITE_URL` avec l’URL canonique finale avant mise en ligne.
 3. **Vidéo Google Drive :** autoriser l’accès public (« Tout le monde peut voir ») pour que le lecteur s’affiche pour tous les visiteurs ; ajouter éventuellement une miniature ou une capture si souhaité. Confirmer si la durée de terrain à afficher est **1h30** (valeur retenue) ou **2H**.
 4. **Audiovisuel :** ajouter 6 à 12 archives historiques (films, publicités, clips, documentaires, photographies) avec autorisations de diffusion, si leur publication est souhaitée.
-5. **UXELLO :** si le prototype doit être davantage valorisé, fournir un dépôt ou des captures et confirmer les chiffres déclaratifs.
+5. **Vision Field Control :** si le prototype doit être davantage valorisé, fournir un dépôt ou des captures et confirmer les chiffres déclaratifs.
 6. **LinkedIn :** vérifier l’URL publique exacte du profil.
 7. **Cohérence ancien CV / site :** l’ancien CV publié (choisi par le propriétaire) indique EURO.DK 2002–2008, Bac+2 1996 et « Arabe courant », alors que la frise du site conserve les données du CV v5 (EURO.DK 2002–2016, PGIE 1995–1997, anglais B1). À harmoniser si souhaité.
 8. **Revue trimestrielle :** actualiser les chiffres datés (tests, CI, statuts).

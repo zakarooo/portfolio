@@ -1,7 +1,7 @@
 # Portfolio — Basr Hicham
 
 Portfolio professionnel de **Basr Hicham**, AI Product Builder et concepteur de solutions IA.
-Site vitrine multi-pages, éditorial et optimisé SEO, présentant le parcours, les compétences, sept projets documentés (avec leur stade réel et leurs limites) et le volet audiovisuel.
+Site vitrine multi-pages, éditorial et optimisé SEO, présentant le parcours, les compétences, huit projets documentés (avec leur stade réel et leurs limites) et le volet audiovisuel.
 
 > **Positionnement :** « De l’idée à la production : je transforme les possibilités de l’intelligence artificielle en applications concrètes et opérationnelles. »
 
@@ -57,7 +57,7 @@ Sans clé Resend, le formulaire valide les champs et propose un message préremp
 | `/a-propos` | Récit, convictions, frise 1995–2026, formation, certifications, rôles cibles |
 | `/competences` | 7 domaines avec exemples de projets + stack transverse |
 | `/projets` | Liste filtrable par statut : production / démonstrateurs / prototypes |
-| `/projets/[slug]` | 7 fiches détaillées : contexte, solution, architecture, défis, résultats, limites, liens |
+| `/projets/[slug]` | 8 fiches détaillées : contexte, solution, architecture, défis, résultats, limites, liens |
 | `/audiovisuel` | Reportage terrain « Résidence Le Métropolis : l’habitat inclusif à Chessy » (lecteur Google Drive, 1h30 chrono), déroulé en 4 chapitres, performance & compétences terrain, passerelle image → produit |
 | `/methode` | 8 étapes (livrables + preuves) et 4 règles de gouvernance des agents |
 | `/contact` | Coordonnées validées, CV, formulaire avec repli e-mail |
@@ -95,11 +95,12 @@ Le contenu éditorial est séparé du rendu : pour mettre à jour un texte, un c
 |---|---|
 | Student Up | En production |
 | DroitSéjour | En production |
+| Météo Orpin | En production (application Vercel + dépôt public) |
 | ECU Master Lab | Démonstrateur en ligne |
 | Immobilier Éco-Report | Démonstrateur en ligne |
 | Smart Bien Maroc | Prototype |
 | MIHOB | Prototype |
-| UXELLO Field Control | Prototype (non publié, sans affiliation VINCI Energies / Uxello) |
+| Vision Field Control | Prototype (non publié, sans affiliation à une marque existante) |
 
 ## Documentation
 

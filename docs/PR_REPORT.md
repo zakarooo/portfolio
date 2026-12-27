@@ -21,7 +21,7 @@ L’ancien site one-page « AI Innovation Lab » est remplacé par un site édit
 ### Contenu et positionnement
 - Positionnement `AI Product Builder — Concepteur de solutions IA`. Les mentions de localisation (« Paris / Île-de-France ») et de disponibilité (« février 2027 ») ont été retirées à la demande du propriétaire de toutes les pages, métadonnées, JSON-LD et de l’image Open Graph.
 - Suppression des affirmations non étayées de l’ancien site (100+ produits, 6 plateformes en production, projets fictifs, chiffres marketing ECU, dates erronées).
-- 7 projets documentés : Student Up, DroitSéjour, ECU Master Lab, Immobilier Éco-Report, Smart Bien Maroc, MIHOB, UXELLO Field Control (avec avertissement d’absence d’affiliation VINCI Energies / Uxello).
+- 8 projets documentés : Student Up, DroitSéjour, Météo Orpin, ECU Master Lab, Immobilier Éco-Report, Smart Bien Maroc, MIHOB, Vision Field Control (avec avertissement d’absence d’affiliation à une entreprise ou une marque existante).
 - Timeline corrigée d’après le CV v5 : PGIE 1995–1997, MAMDA/MCMA 1997–1998, EURO.DK 2002–2016, Zak Prod depuis 2010, indépendant depuis décembre 2025.
 - **Ancien CV** téléchargeable (PDF régénéré depuis `DOSSIE PHOTO CV/cv python.odt`, sans mention de localisation) ; e-mail, LinkedIn et GitHub validés ; numéro mobile non affiché sur les pages.
 - **Photo de profil** du dossier `DOSSIE PHOTO CV` utilisée comme logo (navbar, menu mobile, footer), favicon (`/icon.png`) et image Open Graph, en remplacement du monogramme « HB ».
@@ -77,9 +77,9 @@ Détails complets : `docs/TEST_REPORT.md`.
 
 ## Points d’attention pour la revue
 
-1. **Contenu factuel :** vérifier que les formulations sur Student Up (71 128 lignes / 201 fichiers issus de l’étude de cas publique, 1 500+ tests), DroitSéjour (QA 8,4/10 du 05/08/2026) et UXELLO (déclaratif CV v5) conviennent.
+1. **Contenu factuel :** vérifier que les formulations sur Student Up (71 128 lignes / 201 fichiers issus de l’étude de cas publique, 1 500+ tests), DroitSéjour (QA 8,4/10 du 05/08/2026) et Vision Field Control (déclaratif CV v5) conviennent.
 2. **Vidéo Google Drive :** le fichier `1Zsqk3GK7p4DjgkXe-pLMx-1gEX2eRYsg` doit être partagé en « Tout le monde peut voir » pour être lu par les visiteurs anonymes ; la CSP autorise désormais `frame-src https://drive.google.com`. La fiche technique indique « 2H chrono » à une ligne mais « 1h30 chrono » dans le titre, la contrainte et la demande : **1h30 est affiché**, à confirmer.
-3. **UXELLO :** le nom et le contexte sont encadrés par un avertissement explicite ; ne pas retirer cette mention.
+3. **Vision Field Control :** le nom et le contexte sont encadrés par un avertissement explicite ; ne pas retirer cette mention.
 4. **Formulaire :** configurer Resend avant mise en production ; sans clé, le repli mailto est volontaire et fonctionnel.
 5. **URL canonique :** définir `NEXT_PUBLIC_SITE_URL` avant déploiement.
 6. **Audiovisuel / photo :** archives historiques et portrait à compléter par le propriétaire s’il souhaite enrichir ces sections.

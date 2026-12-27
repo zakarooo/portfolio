@@ -4,7 +4,7 @@ export const projectsPage = {
     title: "Des produits réels,",
     titleAccent: "à leur stade réel.",
     intro:
-      "Sept réalisations documentées : deux applications en production, deux démonstrateurs en ligne et trois prototypes. Pour chacune, le problème, l’architecture, les preuves et les limites.",
+      "Huit réalisations documentées : trois applications en production, deux démonstrateurs en ligne et trois prototypes. Pour chacune, le problème, l’architecture, les preuves et les limites.",
   },
   legend: {
     title: "Comment lire les statuts",
