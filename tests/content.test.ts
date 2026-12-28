@@ -43,6 +43,14 @@ describe("intégrité du contenu", () => {
     expect(limits).toContain("descriptives");
     expect(limits).toContain("aucune incertitude");
     expect(limits).toContain("open-meteo");
+    // Mise à jour API-first (29/12/2026) : chiffres et périmètre vérifiables
+    expect(limits).toContain("réanalyse");
+    expect(limits).toContain("nws");
+    expect(limits).toContain("quantiles empiriques");
+    const serialized = JSON.stringify(meteo);
+    expect(serialized).toContain("123");
+    expect(serialized).toContain("ECMWF IFS");
+    expect(serialized).toContain("CAMS");
   });
 
   it("ne revendique aucune affiliation officielle pour Vision Field Control", () => {

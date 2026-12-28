@@ -82,7 +82,7 @@ Différenciateurs :
 |---|---|---|
 | Student Up | En production | Site 200 + health check OK + étude de cas publique |
 | DroitSéjour | En production | Site 200 + QA interne + code et 15 specs E2E |
-| Météo Orpin | En production | Application Vercel 200 + dépôt public + CI verte (68 tests) |
+| Météo Orpin | En production | Application Vercel 200 + dépôt public + 8 routes API + CI verte (123 tests) |
 | ECU Master Lab | Démonstrateur en ligne | Frontend 200 + dépôt MIT ; backend santé 404 |
 | Immobilier Éco-Report | Démonstrateur en ligne | Landing 200 + 159 tests backend + CI |
 | Smart Bien Maroc | Prototype | Audit interne 12/08/2026 ; local, non déployé |
