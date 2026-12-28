@@ -95,7 +95,7 @@ Le contenu éditorial est séparé du rendu : pour mettre à jour un texte, un c
 |---|---|
 | Student Up | En production |
 | DroitSéjour | En production |
-| Météo Orpin | En production (application Vercel + dépôt public + 8 routes API, 123 tests) |
+| Météo Orpin | En production (application Vercel + dépôt public + 8 routes API, 124 tests) |
 | ECU Master Lab | Démonstrateur en ligne |
 | Immobilier Éco-Report | Démonstrateur en ligne |
 | Smart Bien Maroc | Prototype |
