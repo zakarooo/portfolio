@@ -260,3 +260,18 @@ Les tests navigateur et axe fine-grained ont été exécutés avec le Chromium P
 - Le fichier `DOSSIE PHOTO CV/cv python.odt` fourni par le propriétaire contient un script Python et non un CV mis en page ; le PDF publié a été régénéré à partir de son contenu, avec retrait de la ligne « Île-de-France, France ». Les écarts de dates avec la frise du site (EURO.DK 2002–2008 vs 2002–2016 ; Bac+2 1996 vs 1995–1997) sont signalés dans `docs/CONTENT_USED.md`.
 - Le dossier source `DOSSIE PHOTO CV/` est conservé intact et ignoré par Git ; seules les versions optimisées (WebP/PNG) sont publiées.
 - Les limites précédentes restent valables (partage public Google Drive à confirmer, clé Resend non fournie, pas de déploiement).
+
+---
+
+## 12. Addendum — actualisation de la fiche Météo Orpin (29/12/2026)
+
+Mise à jour éditoriale de la fiche `/projets/meteo-orpin` et de la documentation après l’évolution API-first de Météo Orpin (commits `27217ce` sur `main`, 8 routes API, 123 tests, CI verte).
+
+| Vérification | Résultat |
+|---|---|
+| `npm run typecheck` | ✅ 0 erreur |
+| `npm run lint` | ✅ 0 erreur, 0 avertissement |
+| `npm test` | ✅ 22/22 (contact 11, contenu 11) — le test Météo Orpin vérifie aussi la mise à jour : 123 tests, ECMWF IFS, CAMS, réanalyse, NWS, quantiles empiriques |
+| `npm run build` | ✅ succès, 19 pages/ressources, 8 fiches SSG |
+
+Contenu actualisé : 10 vues, comparaison de 4 modèles et évaluation contre la réanalyse ERA5, qualité de l’air CAMS, dispersion d’ensemble (quantiles empiriques), alertes NWS (États-Unis uniquement), 8 routes API, 123 tests, limites et vérification datées du 29 décembre 2026 (commit `27217ce`). Documents mis à jour : `src/content/fr/projects.ts`, `docs/CONTENT_USED.md`, `docs/STRATEGY.md`, `docs/AUDIT.md`, `docs/TEST_REPORT.md`, `README.md`.

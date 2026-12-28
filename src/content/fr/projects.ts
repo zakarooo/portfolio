@@ -251,10 +251,10 @@ export const projects: Project[] = [
     period: "2026",
     status: "production",
     statusLabel: "En production",
-    maturity: "Application en production — déploiement public Vercel, API validées, 68 tests automatisés et CI verte",
+    maturity: "Application en production — déploiement public Vercel, 8 routes API validées, 123 tests automatisés et CI verte",
     tagline: "Un poste d’analyse météorologique qui dit aussi ce qu’il ne fait pas.",
     summary:
-      "Poste d’analyse météorologique en thème sombre : séries historiques Open-Meteo, statistiques descriptives, prévisions à 10 jours, cartographie, écarts statistiques documentés et exports HTML / CSV.",
+      "Poste d’analyse météorologique en thème sombre : séries historiques Open-Meteo, statistiques descriptives, comparaison de 4 modèles et évaluation des prévisions passées, qualité de l’air, dispersion d’ensemble, alertes officielles NWS, cartographie et exports HTML / CSV.",
     role: "Conception produit, architecture, développement full-stack, audit qualité et mise en production",
     featured: false,
     visual: {
@@ -266,17 +266,20 @@ export const projects: Project[] = [
       { label: "Voir l’application en production", href: "https://meteo-orpin.vercel.app/", kind: "live" },
       { label: "Code source (GitHub)", href: "https://github.com/zakarooo/meteo", kind: "code" },
     ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Recharts", "Leaflet", "Zod", "Vitest", "GitHub Actions", "Vercel"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Recharts", "Leaflet", "Zod", "Open-Meteo", "NWS (NOAA)", "Vitest", "GitHub Actions", "Vercel"],
     context: [
       "Un analyste, un ingénieur environnemental ou un décideur a besoin de lire une série météorologique sans se demander si le graphique raconte la même chose que les données : unités, périodes, source, prévisions et limites doivent être explicites.",
       "Météo Orpin est parti d’un tableau de bord plus démonstratif que rigoureux. Un audit technique et produit a montré l’écart entre les promesses affichées — indice de confiance en pourcentage, fan chart non calibré, rapport mentionnant des méthodes inexistantes — et les calculs réels, purement descriptifs. Le projet a été reconstruit autour d’une règle simple : n’afficher que ce qui est mesuré.",
+      "Une seconde étape, menée en audit API-first les 28 et 29 décembre 2026, a remplacé la confiance dans une source unique par des faits vérifiables : chaque prévision porte sa provenance, quatre modèles numériques sont comparés, les prévisions passées sont évaluées contre une référence explicite, et les briques ajoutées (qualité de l’air, ensemble, alertes) sont soit fournies par un tiers, soit signalées comme non disponibles — jamais inventées.",
     ],
     objective:
       "Transformer une vitrine de démonstration en véritable poste de travail météorologique : lisible en moins de cinq secondes, dense, honnête sur ses méthodes, avec des calculs testés, des API vérifiées et des exports réutilisables — sans inventer de valeur ni de méthode.",
     solution: [
-      "Le front est devenu un espace de travail en thème sombre avec huit vues — vue d’ensemble, analyse, prévisions, historique climatique, cartographie, anomalies, rapports, paramètres — et une barre supérieure qui situe en permanence la localisation, la période, la source, l’heure d’actualisation et l’état des données. Chaque variable a son propre graphique (jamais de superposition), avec unité, légende, infobulle, tableau accessible et, en option, tendance linéaire, moyenne mobile et comparaison à la période précédente.",
-      "Les statistiques sont calculées par des fonctions pures : moyenne, médiane, écart-type, variance, minimum, maximum, régression linéaire par moindres carrés avec R², moyenne mobile, seuils σ et complétude. Les prévisions à 10 jours sont celles d’Open-Meteo, reproduites telles quelles ; les écarts détectés sont présentés comme des anomalies statistiques, avec valeur, moyenne, seuil et limites, jamais comme des alertes officielles.",
-      "Côté serveur, trois routes proxy Open-Meteo valident leurs entrées avec Zod (coordonnées bornées, dates réelles, période limitée à cinq ans), encodent l’URL avec URLSearchParams, mettent en cache les réponses et propagent les erreurs en 400, 404, 429, 502 ou 504. Le rapport HTML exportable décrit la méthodologie réellement appliquée et ses limites ; les données journalières sortent aussi en CSV.",
+      "Le front est un espace de travail en thème sombre à dix vues — vue d’ensemble, analyse, prévisions, modèles & évaluation, qualité de l’air, historique climatique, cartographie, anomalies, rapports, paramètres — et une barre supérieure qui situe en permanence la localisation, la période, la source, l’heure d’actualisation et l’état des données (« données périmées » après 2 h). Chaque variable a son propre graphique (jamais de superposition), avec unité, légende, infobulle, tableau accessible et, en option, tendance linéaire indexée, moyenne mobile et comparaison à la période précédente.",
+      "Les statistiques sont calculées par des fonctions pures : moyenne, médiane, écart-type, variance, minimum, maximum, régression linéaire par moindres carrés avec R², moyenne mobile, seuils σ et complétude. Une valeur absente reste nulle (« — », « N/A ») au lieu d’être remplacée par zéro ; la tendance est calculée sur les positions temporelles réelles et les anomalies sont triées par priorité puis par date. Les prévisions à 10 jours sont celles d’Open-Meteo (`best_match`), reproduites telles quelles ; les écarts σ sont présentés comme des anomalies statistiques, jamais comme des alertes officielles.",
+      "La vue « Modèles & évaluation » compare quatre modèles numériques sur 4 jours (ECMWF IFS, DWD ICON, NOAA GFS, Météo-France ARPEGE/AROME) — température, précipitations, vent, divergence inter-modèles par jour — puis évalue les prévisions passées J+1 à J+3 (Previous Runs API) contre la réanalyse ERA5 sur 7 jours : n, biais, MAE, RMSE par modèle et par échéance, avec export CSV. La divergence entre modèles décrit un désaccord, pas une erreur ; aucun classement n’est conclu sur 7 jours.",
+      "Trois briques supplémentaires restent fidèles à la même règle : la qualité de l’air (Open-Meteo Air Quality / CAMS) affiche indices EAQI / US AQI et polluants tels que fournis, avec la mention « indicatif, sans valeur réglementaire » ; la dispersion d’ensemble présente 50 membres ECMWF IFS sous forme de quantiles empiriques p10 / p50 / p90 (aucun quantile sous 5 membres valides, aucune probabilité calibrée) ; les alertes officielles NWS (États-Unis uniquement) sont reproduites telles quelles et affichent explicitement « Hors couverture » ailleurs.",
+      "Côté serveur, huit routes proxy valident leurs entrées et les réponses upstream avec Zod, encodent les URL avec URLSearchParams, mettent en cache les réponses (5 min à 24 h), limitent le débit (20 à 60 req/min) et propagent des erreurs explicites 400, 404, 429, 502 ou 504 ; une nouvelle tentative est faite sur erreur réseau, timeout ou 5xx. La date de fin d’archive est bornée à la date UTC courante pour les clients en avance sur UTC. Le rapport HTML exportable décrit la méthodologie réellement appliquée, sa provenance et ses limites ; les données journalières et les métriques d’évaluation sortent en CSV.",
     ],
     features: [
       {
@@ -292,7 +295,17 @@ export const projects: Project[] = [
       {
         title: "Statistiques descriptives, sans fausse prédiction",
         description:
-          "Moyenne, médiane, σ, variance, min/max, régression linéaire (pente, R²) et moyenne mobile, chacun avec sa période. Les prévisions Open-Meteo sont reproduites telles quelles, sans bande d’incertitude inventée.",
+          "Moyenne, médiane, σ, variance, min/max, régression linéaire (pente, R²) et moyenne mobile, chacun avec sa période. Les prévisions Open-Meteo sont reproduites telles quelles, sans bande d’incertitude inventée ; une série vide donne « — », jamais 0.",
+      },
+      {
+        title: "Comparaison multi-modèles et évaluation vérifiable",
+        description:
+          "Quatre modèles sur 4 jours (température, pluie, vent) avec divergence par jour et métadonnées ; prévisions passées J+1 à J+3 évaluées contre la réanalyse ERA5 (n, biais, MAE, RMSE) sur 7 jours, export CSV des métriques.",
+      },
+      {
+        title: "Qualité de l’air, ensemble, alertes officielles",
+        description:
+          "Indices EAQI / US AQI et polluants CAMS fournis tels quels (indicatifs, sans valeur réglementaire) ; dispersion des 50 membres ECMWF IFS (quantiles empiriques p10–p90, seuil de 5 membres) ; alertes NWS reproduites sans modification, États-Unis uniquement.",
       },
       {
         title: "Anomalies encadrées et expliquées",
@@ -302,12 +315,12 @@ export const projects: Project[] = [
       {
         title: "API durcies et testées",
         description:
-          "Validation Zod, encodage URLSearchParams, cache (10 min, 1 h, 24 h), rate limiting et statuts explicites ; 68 tests Vitest dont 13 sur les routes.",
+          "Huit routes validées par Zod (entrées et réponses upstream), encodage URLSearchParams, cache (5 min à 24 h), rate limiting, nouvelle tentative et statuts explicites ; 123 tests Vitest dont 36 sur les routes.",
       },
       {
         title: "Rapports et exports vérifiables",
         description:
-          "Rapport HTML (méthodologie, ce que l’application ne fait pas, traçabilité) et export CSV des données journalières ; préférences et analyses récentes conservées en localStorage.",
+          "Rapport HTML (méthodologie, provenance, limites), CSV des données journalières et CSV des métriques d’évaluation ; préférences et analyses récentes conservées en localStorage.",
       },
     ],
     architectureIntro:
@@ -316,27 +329,27 @@ export const projects: Project[] = [
       {
         label: "Interface",
         title: "Next.js 16 · React 19 · Tailwind CSS 4",
-        items: ["Espace de travail 8 vues", "Recharts + Leaflet chargés à la demande", "Tableaux accessibles", "Thème sombre unique"],
+        items: ["Espace de travail 10 vues", "Recharts + Leaflet chargés à la demande", "Tableaux accessibles", "Thème sombre unique"],
       },
       {
         label: "Application",
-        title: "Route Handlers · Zod · Cache",
-        items: ["Proxys geocoding / archive / forecast", "Validation Zod + URLSearchParams", "Cache 10 min / 1 h / 24 h", "Rate limiting 30–60 req/min"],
+        title: "8 Route Handlers · Zod · Cache",
+        items: ["geocoding, historical, forecast, models, verification, air-quality, ensemble, alerts", "Validation Zod des entrées et des réponses", "Cache 5 min à 24 h, rate limiting 20–60 req/min", "Nouvelle tentative, timeouts, erreurs 400 / 404 / 429 / 502 / 504"],
       },
       {
         label: "Domaine",
-        title: "Statistiques descriptives pures",
-        items: ["Moyenne, médiane, σ, variance", "Régression linéaire OLS + R²", "Moyenne mobile, seuils σ", "Complétude des séries"],
+        title: "Statistiques descriptives et évaluation",
+        items: ["Moyenne, médiane, σ, variance, tendance OLS indexée", "Moyenne mobile, seuils σ, complétude", "MAE, RMSE, biais contre la réanalyse ERA5", "Quantiles empiriques p10 / p50 / p90"],
       },
       {
         label: "Données",
-        title: "Open-Meteo · sans clé API",
-        items: ["Archive ERA5 / ERA5-Land", "Forecast 10 jours", "Géocodage", "localStorage (préférences, analyses récentes)"],
+        title: "Open-Meteo · NWS · sans clé API",
+        items: ["Forecast multi-modèles, archive ERA5, previous-runs", "Ensemble ECMWF IFS, air-quality CAMS, géocodage", "Alertes NWS (États-Unis uniquement)", "localStorage (préférences, analyses récentes)"],
       },
       {
         label: "Qualité & exploitation",
         title: "Vitest · GitHub Actions · Docker · Vercel",
-        items: ["68 tests unitaires et API", "npm audit : 0 vulnérabilité", "CI : typecheck, lint, test, build", "Image Docker standalone"],
+        items: ["123 tests unitaires et API (11 fichiers)", "npm audit : 0 vulnérabilité", "CI : typecheck, lint, test, build", "Image Docker standalone"],
       },
     ],
     challenges: [
@@ -353,7 +366,7 @@ export const projects: Project[] = [
       {
         challenge: "Les routes API renvoyaient HTTP 200 sur des entrées invalides et concaténaient l’URL upstream.",
         response:
-          "Schémas Zod, URLSearchParams, timeouts et statuts 400 / 404 / 429 / 502 / 504, cache et rate limiting ; 13 tests de routes couvrent les cas nominaux et d’erreur.",
+          "Schémas Zod sur les entrées et sur les réponses upstream, URLSearchParams, timeouts, une nouvelle tentative et statuts 400 / 404 / 429 / 502 / 504 ; 36 tests de routes couvrent les cas nominaux, d’erreur et de charge utile invalide.",
       },
       {
         challenge: "Des heures locales Open-Meteo étaient interprétées dans le fuseau du navigateur, décalant jours et heures.",
@@ -361,29 +374,41 @@ export const projects: Project[] = [
           "Formatage « wall-clock » des chaînes de l’API, dates par défaut calculées en fuseau local et tests dédiés aux fuseaux décalés.",
       },
       {
+        challenge: "Une prévision mono-source sans provenance, des KPI à 0 sur série vide et une tendance calculée sur des rangs compacts.",
+        response:
+          "Comparaison de 4 modèles et évaluation des prévisions passées contre la réanalyse ERA5 ; provenance (fournisseur, modèle, date) dans l’UI, le rapport et le CSV ; valeurs nulles de bout en bout, tendance sur positions réelles, anomalies triées par priorité puis date. En production, la date de fin d’archive est bornée à la date UTC courante pour les fuseaux en avance.",
+      },
+      {
+        challenge: "Une divergence entre modèles ou une dispersion d’ensemble peut être lue à tort comme une erreur ou une probabilité.",
+        response:
+          "Séparation stricte : la divergence décrit un désaccord, l’erreur n’est mesurée que contre ERA5, les quantiles p10–p90 sont des quantiles empiriques des membres Open-Meteo (seuil de 5 membres valides) et aucun classement n’est conclu sur 7 jours. Les alertes NWS sont affichées telles quelles, avec « Hors couverture » hors États-Unis.",
+      },
+      {
         challenge: "Un premier front spectaculaire (landing 3D, scroll GSAP/Lenis) retardait l’information.",
         response:
-          "Refonte complète en poste de travail dense ; la landing et les dépendances 3D / animation ont été retirées, les vues lourdes (graphiques, carte) sont chargées à la demande.",
+          "Refonte complète en poste de travail dense ; la landing et les dépendances 3D / animation ont été retirées, les vues lourdes (graphiques, carte, modèles, qualité de l’air) sont chargées à la demande.",
       },
     ],
     metrics: [
-      { value: "68", label: "tests automatisés", note: "Vitest : domaine, rapport, schémas, rate limit et 13 tests de routes API" },
-      { value: "0", label: "vulnérabilité npm", note: "npm audit après passage à Next.js 16.5.3 et retrait des dépendances inutilisées" },
-      { value: "8", label: "vues d’analyse", note: "Vue d’ensemble, analyse, prévisions, historique, carte, anomalies, rapports, paramètres" },
-      { value: "5 ans", label: "profondeur historique", note: "Archive Open-Meteo, plage bornée par la validation serveur" },
+      { value: "123", label: "tests automatisés", note: "Vitest, 11 fichiers : domaine, connecteurs, évaluation, rapport et 36 tests de routes API" },
+      { value: "8", label: "routes API", note: "geocoding, historical, forecast, models, verification, air-quality, ensemble, alerts — validées Zod" },
+      { value: "10", label: "vues d’analyse", note: "Vue d’ensemble, analyse, prévisions, modèles, qualité de l’air, historique, carte, anomalies, rapports, paramètres" },
+      { value: "4", label: "modèles comparés", note: "ECMWF IFS, DWD ICON, NOAA GFS, Météo-France ARPEGE/AROME sur 4 jours ; évaluation vs réanalyse ERA5 sur 7 jours" },
     ],
     verification:
-      "Contrôle du 27 décembre 2026 : https://meteo-orpin.vercel.app répond en HTTP 200 ; une latitude invalide renvoie 400, une ville inconnue 404, le healthcheck /api répond status=ok. CI GitHub Actions verte sur le commit 06282eb (typecheck, lint, 68 tests, build) et npm audit ne remonte aucune vulnérabilité.",
+      "Contrôle du 29 décembre 2026 : https://meteo-orpin.vercel.app répond en HTTP 200 ; une latitude invalide renvoie 400, une ville inconnue 404, le healthcheck /api répond status=ok ; /api/weather/models renvoie 4 modèles, /api/weather/air-quality les indices CAMS, /api/weather/ensemble 50 membres ECMWF et /api/weather/alerts les alertes NWS (New York 200, Paris « hors couverture »). CI GitHub Actions verte sur le commit 27217ce (typecheck, lint, 123 tests, build) et npm audit ne remonte aucune vulnérabilité.",
     limits: [
-      "Statistiques descriptives uniquement : la tendance linéaire dépend de la fenêtre choisie et n’est pas désaisonnalisée ; les seuils σ ne tiennent pas compte de la saisonnalité.",
-      "Les prévisions sont celles d’Open-Meteo, reproduites telles quelles ; aucune incertitude n’est calculée par l’application.",
+      "Statistiques descriptives uniquement : la tendance linéaire dépend de la fenêtre choisie et n’est pas désaisonnalisée ; les seuils σ ne tiennent pas compte de la saisonnalité ; aucune incertitude n’est calculée par l’application.",
+      "Les prévisions sont celles d’Open-Meteo, reproduites telles quelles ; l’évaluation des prévisions passées porte sur 7 jours et se réfère à la réanalyse ERA5, pas à une observation de station ; aucun classement de modèles n’est établi et une divergence entre modèles n’est pas une erreur.",
+      "La dispersion d’ensemble repose sur 50 membres ECMWF IFS fournis par Open-Meteo : quantiles empiriques p10 / p50 / p90, sans probabilité calibrée ; aucun quantile n’est publié sous 5 membres valides.",
+      "Qualité de l’air : indices et polluants CAMS fournis par Open-Meteo, indicatifs, sans valeur réglementaire ni avis médical. Alertes officielles : NWS uniquement (États-Unis) ; aucune alerte officielle n’est affichée pour l’Europe (Meteoalarm non intégré).",
       "L’historique provient de la réanalyse ERA5 / ERA5-Land (grille d’environ 9 à 25 km), pas de stations locales.",
-      "Pas de comptes ni de base de données : préférences et analyses récentes restent dans le localStorage du navigateur ; le rate limiting est en mémoire, à l’échelle d’une instance.",
+      "Offre gratuite Open-Meteo non commerciale : quotas 600/min · 5 000/h · 10 000/j · 300 000/mois, données CC BY 4.0 (attribution Open-Meteo et fournisseurs de modèles) ; usage commercial = plan payant.",
+      "Pas de comptes ni de base de données : préférences et analyses récentes restent dans le localStorage du navigateur ; le rate limiting est en mémoire, à l’échelle d’une instance ; pas de fournisseur de repli ni de disjoncteur.",
       "Les scores Lighthouse ne sont pas documentés dans le dépôt et la carte dépend d’un fond tiers CARTO / OpenStreetMap.",
-      "Le dépôt conserve la documentation d’audit antérieure à la refonte et quelques composants d’interface shadcn non utilisés.",
     ],
     disclaimer:
-      "Projet personnel et indépendant. Les données proviennent d’Open-Meteo ; l’application n’émet aucune alerte météorologique officielle et n’est affiliée à aucun service météorologique.",
+      "Projet personnel et indépendant. Les données proviennent d’Open-Meteo (CC BY 4.0) et les alertes du NWS (NOAA) ; l’application n’émet aucune alerte météorologique officielle et n’est affiliée à aucun service météorologique.",
   },
   {
     slug: "ecu-master-lab",
