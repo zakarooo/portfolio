@@ -48,7 +48,7 @@ describe("intégrité du contenu", () => {
     expect(limits).toContain("nws");
     expect(limits).toContain("quantiles empiriques");
     const serialized = JSON.stringify(meteo);
-    expect(serialized).toContain("123");
+    expect(serialized).toContain("124");
     expect(serialized).toContain("ECMWF IFS");
     expect(serialized).toContain("CAMS");
   });

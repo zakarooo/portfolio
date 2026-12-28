@@ -66,7 +66,7 @@ Sans jamais recopier leur contenu : `ecu-master-lab/tous les liens.docx` (chaîn
 | `https://immobilier-eco-report.vercel.app/` | HTTP 200 | **Démonstrateur open source en ligne** |
 | `https://github.com/zakarooo/Ecu-Master-Lab` | HTTP 200, licence MIT | Dépôt public lié |
 | `https://github.com/zakarooo/mihob` | HTTP 200 | Dépôt public lié ; export statique local servi et capturé |
-| `https://meteo-orpin.vercel.app/` | HTTP 200 ; 8 routes API validées (400/404/429/502/504), 123 tests, CI verte (contrôle du 29/12/2026) | **En production** — intégré au portfolio le 27/12/2026 (renommé « Météo Orpin ») ; fiche actualisée le 29/12/2026 (API-first, multi-modèles, qualité de l’air, ensemble, alertes NWS) |
+| `https://meteo-orpin.vercel.app/` | HTTP 200 ; 8 routes API validées (400/404/429/502/504), 124 tests, CI verte, fond de carte Esri (contrôle du 29/12/2026) | **En production** — intégré au portfolio le 27/12/2026 (renommé « Météo Orpin ») ; fiche actualisée le 29/12/2026 (API-first, multi-modèles, qualité de l’air, ensemble, alertes NWS) |
 | `https://www.kschauffureprive.fr/` | HTTP → page « Parked Domain » Hostinger ; HTTPS en erreur TLS | **Écarté** |
 | `https://www.linkedin.com/in/basr-hicham` | HEAD 405 (comportement anti-bot de LinkedIn) | Conservé depuis le CV v5 |
 | `https://github.com/zakarooo` | HTTP 200 | Profil lié |
@@ -99,7 +99,7 @@ Sans jamais recopier leur contenu : `ecu-master-lab/tous les liens.docx` (chaîn
 - **Identité :** Basr Hicham — AI Product Builder, concepteur de solutions IA, Paris / Île-de-France, disponible à partir de février 2027, français natif, anglais B1.
 - **Parcours :** PGIE 1995–1997 ; MAMDA/MCMA 1997–1998 ; EURO.DK 2002–2016 ; Zak Prod depuis mai 2010 ; indépendant IA & full-stack depuis décembre 2025.
 - **Projets :** Student Up (production), DroitSéjour (production), Météo Orpin (production, application et dépôt publics — ajouté le 27 décembre 2026), ECU Master Lab (démonstrateur), Immobilier Éco-Report (démonstrateur open source), Smart Bien Maroc (prototype pilote), MIHOB (prototype PWA/Tauri), Vision Field Control (prototype déclaratif non publié).
-- **Preuves :** health check Student Up, étude de cas publique, 1 500+ tests Student Up, 56/56 tests DroitSéjour, 159 tests backend Éco-Report, 123 tests et CI verte Météo Orpin, 8 outils MCP Smart Bien, licences MIT ECU, dépôts GitHub publics, captures datées, reportage terrain Résidence Le Métropolis (Google Drive).
+- **Preuves :** health check Student Up, étude de cas publique, 1 500+ tests Student Up, 56/56 tests DroitSéjour, 159 tests backend Éco-Report, 124 tests et CI verte Météo Orpin, 8 outils MCP Smart Bien, licences MIT ECU, dépôts GitHub publics, captures datées, reportage terrain Résidence Le Métropolis (Google Drive).
 - **Certifications :** quatre certifications Google AI (déclarées au CV v5, sans date).
 - **À compléter par le propriétaire :** clé Resend et adresse d’expédition pour l’envoi e-mail automatique du formulaire ; archives audiovisuelles historiques ; capture ou dépôt du prototype Vision Field Control si sa publication est souhaitée ; décision sur l’affichage du mobile ; URL de domaine définitive.
 

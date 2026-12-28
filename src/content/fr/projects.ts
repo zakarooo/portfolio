@@ -251,7 +251,7 @@ export const projects: Project[] = [
     period: "2026",
     status: "production",
     statusLabel: "En production",
-    maturity: "Application en production — déploiement public Vercel, 8 routes API validées, 123 tests automatisés et CI verte",
+    maturity: "Application en production — déploiement public Vercel, 8 routes API validées, 124 tests automatisés et CI verte",
     tagline: "Un poste d’analyse météorologique qui dit aussi ce qu’il ne fait pas.",
     summary:
       "Poste d’analyse météorologique en thème sombre : séries historiques Open-Meteo, statistiques descriptives, comparaison de 4 modèles et évaluation des prévisions passées, qualité de l’air, dispersion d’ensemble, alertes officielles NWS, cartographie et exports HTML / CSV.",
@@ -315,7 +315,7 @@ export const projects: Project[] = [
       {
         title: "API durcies et testées",
         description:
-          "Huit routes validées par Zod (entrées et réponses upstream), encodage URLSearchParams, cache (5 min à 24 h), rate limiting, nouvelle tentative et statuts explicites ; 123 tests Vitest dont 36 sur les routes.",
+          "Huit routes validées par Zod (entrées et réponses upstream), encodage URLSearchParams, cache (5 min à 24 h), rate limiting, nouvelle tentative et statuts explicites ; 124 tests Vitest (12 fichiers) dont 36 sur les routes.",
       },
       {
         title: "Rapports et exports vérifiables",
@@ -349,7 +349,7 @@ export const projects: Project[] = [
       {
         label: "Qualité & exploitation",
         title: "Vitest · GitHub Actions · Docker · Vercel",
-        items: ["123 tests unitaires et API (11 fichiers)", "npm audit : 0 vulnérabilité", "CI : typecheck, lint, test, build", "Image Docker standalone"],
+        items: ["124 tests unitaires et API (12 fichiers)", "npm audit : 0 vulnérabilité", "CI : typecheck, lint, test, build", "Image Docker standalone"],
       },
     ],
     challenges: [
@@ -390,13 +390,13 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "123", label: "tests automatisés", note: "Vitest, 11 fichiers : domaine, connecteurs, évaluation, rapport et 36 tests de routes API" },
+      { value: "124", label: "tests automatisés", note: "Vitest, 12 fichiers : domaine, connecteurs, évaluation, rapport, fond de carte et 36 tests de routes API" },
       { value: "8", label: "routes API", note: "geocoding, historical, forecast, models, verification, air-quality, ensemble, alerts — validées Zod" },
       { value: "10", label: "vues d’analyse", note: "Vue d’ensemble, analyse, prévisions, modèles, qualité de l’air, historique, carte, anomalies, rapports, paramètres" },
       { value: "4", label: "modèles comparés", note: "ECMWF IFS, DWD ICON, NOAA GFS, Météo-France ARPEGE/AROME sur 4 jours ; évaluation vs réanalyse ERA5 sur 7 jours" },
     ],
     verification:
-      "Contrôle du 29 décembre 2026 : https://meteo-orpin.vercel.app répond en HTTP 200 ; une latitude invalide renvoie 400, une ville inconnue 404, le healthcheck /api répond status=ok ; /api/weather/models renvoie 4 modèles, /api/weather/air-quality les indices CAMS, /api/weather/ensemble 50 membres ECMWF et /api/weather/alerts les alertes NWS (New York 200, Paris « hors couverture »). CI GitHub Actions verte sur le commit 27217ce (typecheck, lint, 123 tests, build) et npm audit ne remonte aucune vulnérabilité.",
+      "Contrôle du 29 décembre 2026 : https://meteo-orpin.vercel.app répond en HTTP 200 ; une latitude invalide renvoie 400, une ville inconnue 404, le healthcheck /api répond status=ok ; /api/weather/models renvoie 4 modèles, /api/weather/air-quality les indices CAMS, /api/weather/ensemble 50 membres ECMWF et /api/weather/alerts les alertes NWS (New York 200, Paris « hors couverture »). La carte utilise les tuiles Esri World Dark Gray Canvas (les tuiles CARTO exigent désormais une clé API). CI GitHub Actions verte sur le commit cc27e3c (typecheck, lint, 124 tests, build) et npm audit ne remonte aucune vulnérabilité.",
     limits: [
       "Statistiques descriptives uniquement : la tendance linéaire dépend de la fenêtre choisie et n’est pas désaisonnalisée ; les seuils σ ne tiennent pas compte de la saisonnalité ; aucune incertitude n’est calculée par l’application.",
       "Les prévisions sont celles d’Open-Meteo, reproduites telles quelles ; l’évaluation des prévisions passées porte sur 7 jours et se réfère à la réanalyse ERA5, pas à une observation de station ; aucun classement de modèles n’est établi et une divergence entre modèles n’est pas une erreur.",
@@ -405,7 +405,7 @@ export const projects: Project[] = [
       "L’historique provient de la réanalyse ERA5 / ERA5-Land (grille d’environ 9 à 25 km), pas de stations locales.",
       "Offre gratuite Open-Meteo non commerciale : quotas 600/min · 5 000/h · 10 000/j · 300 000/mois, données CC BY 4.0 (attribution Open-Meteo et fournisseurs de modèles) ; usage commercial = plan payant.",
       "Pas de comptes ni de base de données : préférences et analyses récentes restent dans le localStorage du navigateur ; le rate limiting est en mémoire, à l’échelle d’une instance ; pas de fournisseur de repli ni de disjoncteur.",
-      "Les scores Lighthouse ne sont pas documentés dans le dépôt et la carte dépend d’un fond tiers CARTO / OpenStreetMap.",
+      "Les scores Lighthouse ne sont pas documentés dans le dépôt et la carte dépend d’un fond tiers Esri World Dark Gray Canvas (données OpenStreetMap ; conditions d’utilisation Esri non auditées pour un fort trafic).",
     ],
     disclaimer:
       "Projet personnel et indépendant. Les données proviennent d’Open-Meteo (CC BY 4.0) et les alertes du NWS (NOAA) ; l’application n’émet aucune alerte météorologique officielle et n’est affiliée à aucun service météorologique.",

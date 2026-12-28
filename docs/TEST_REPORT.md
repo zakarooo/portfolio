@@ -265,13 +265,13 @@ Les tests navigateur et axe fine-grained ont été exécutés avec le Chromium P
 
 ## 12. Addendum — actualisation de la fiche Météo Orpin (29/12/2026)
 
-Mise à jour éditoriale de la fiche `/projets/meteo-orpin` et de la documentation après l’évolution API-first de Météo Orpin (commits `27217ce` sur `main`, 8 routes API, 123 tests, CI verte).
+Mise à jour éditoriale de la fiche `/projets/meteo-orpin` et de la documentation après l’évolution API-first de Météo Orpin (commits `27217ce` sur `main`, 8 routes API, 124 tests, CI verte, fond de carte Esri Dark Gray après constat que CARTO exige une clé API).
 
 | Vérification | Résultat |
 |---|---|
 | `npm run typecheck` | ✅ 0 erreur |
 | `npm run lint` | ✅ 0 erreur, 0 avertissement |
-| `npm test` | ✅ 22/22 (contact 11, contenu 11) — le test Météo Orpin vérifie aussi la mise à jour : 123 tests, ECMWF IFS, CAMS, réanalyse, NWS, quantiles empiriques |
+| `npm test` | ✅ 22/22 (contact 11, contenu 11) — le test Météo Orpin vérifie aussi la mise à jour : 124 tests, ECMWF IFS, CAMS, réanalyse, NWS, quantiles empiriques |
 | `npm run build` | ✅ succès, 19 pages/ressources, 8 fiches SSG |
 
-Contenu actualisé : 10 vues, comparaison de 4 modèles et évaluation contre la réanalyse ERA5, qualité de l’air CAMS, dispersion d’ensemble (quantiles empiriques), alertes NWS (États-Unis uniquement), 8 routes API, 123 tests, limites et vérification datées du 29 décembre 2026 (commit `27217ce`). Documents mis à jour : `src/content/fr/projects.ts`, `docs/CONTENT_USED.md`, `docs/STRATEGY.md`, `docs/AUDIT.md`, `docs/TEST_REPORT.md`, `README.md`.
+Contenu actualisé : 10 vues, comparaison de 4 modèles et évaluation contre la réanalyse ERA5, qualité de l’air CAMS, dispersion d’ensemble (quantiles empiriques), alertes NWS (États-Unis uniquement), 8 routes API, 124 tests, fond de carte Esri Dark Gray (CARTO exige une clé API), limites et vérification datées du 29 décembre 2026 (commit `cc27e3c`). Documents mis à jour : `src/content/fr/projects.ts`, `docs/CONTENT_USED.md`, `docs/STRATEGY.md`, `docs/AUDIT.md`, `docs/TEST_REPORT.md`, `README.md`.
