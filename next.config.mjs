@@ -2,15 +2,24 @@
 
 const isDev = process.env.NODE_ENV !== "production";
 
+// Origine du cockpit Zak Digital HQ (tracker first-party), ajoutée à la CSP si configurée.
+const trackerOrigin = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_ZDZHQ_URL ? new URL(process.env.NEXT_PUBLIC_ZDZHQ_URL).origin : "";
+  } catch {
+    return "";
+  }
+})();
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${trackerOrigin ? ` ${trackerOrigin}` : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self'",
   "frame-src https://drive.google.com",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}${trackerOrigin ? ` ${trackerOrigin}` : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

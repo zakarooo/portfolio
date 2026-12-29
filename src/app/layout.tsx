@@ -40,6 +40,10 @@ const instrumentSerif = localFont({
 
 const { site } = content;
 
+// Tracker first-party Zak Digital HQ — actif uniquement si NEXT_PUBLIC_ZDZHQ_URL est définie.
+const ZDHQ_URL = process.env.NEXT_PUBLIC_ZDZHQ_URL?.replace(/\/$/, "");
+const ZDHQ_TRACKER_KEY = "zdh_0a4c77ac19ba6efb21afa711";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -177,6 +181,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <Footer />
         </div>
+        {ZDHQ_URL ? (
+          <script defer src={`${ZDHQ_URL}/tracker.js`} data-site={ZDHQ_TRACKER_KEY} />
+        ) : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
