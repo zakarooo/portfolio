@@ -17,9 +17,9 @@ import DriveVideo from "@/components/audiovisual/DriveVideo";
 const { audiovisualPage } = content;
 
 export const metadata: Metadata = {
-  title: "Audiovisuel & création — Réalisation, image, production",
+  title: "Audiovisuel & réalisation — Zak Prod",
   description:
-    "Volet audiovisuel de Basr Hicham : réalisateur et directeur de production avec Zak Prod depuis 2010. Reportage terrain à la résidence Le Métropolis (Chessy) sur l’habitat inclusif, tourné et réalisé en 1h30 chrono.",
+    "Réalisateur et directeur de production avec Zak Prod depuis 2010. Reportage à la résidence Le Métropolis (Chessy) sur l’habitat inclusif, tourné en 1h30.",
   alternates: { canonical: "/audiovisuel" },
 };
 

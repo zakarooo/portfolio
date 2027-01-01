@@ -12,7 +12,7 @@ const { methodPage } = content;
 export const metadata: Metadata = {
   title: "Méthode — Conception et livraison de produits IA",
   description:
-    "La méthode de travail de Basr Hicham en huit étapes : analyse du besoin, définition de la solution, architecture, développement assisté par agents IA, tests, sécurisation, déploiement et amélioration continue.",
+    "La méthode de Basr Hicham en 8 étapes : cadrage, architecture, développement assisté par IA, tests, sécurisation, déploiement et amélioration continue.",
   alternates: { canonical: "/methode" },
 };
 

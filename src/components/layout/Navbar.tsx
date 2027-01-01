@@ -72,7 +72,7 @@ export default function Navbar() {
                 <span className="block h-full w-full overflow-hidden rounded-[9px] border border-white/20 bg-white/[0.03] transition-colors group-hover:border-cyan/60">
                   <Image
                     src="/images/logo/hicham-basr-portrait.webp"
-                    alt=""
+                    alt="Hicham Basr — AI Product Builder"
                     width={90}
                     height={120}
                     priority
@@ -155,7 +155,7 @@ export default function Navbar() {
               <span className="block h-full w-full overflow-hidden rounded-[9px] border border-white/20 bg-white/[0.03]">
                 <Image
                   src="/images/logo/hicham-basr-portrait.webp"
-                  alt=""
+                  alt="Hicham Basr — AI Product Builder"
                   width={90}
                   height={120}
                   className="h-full w-full object-cover"

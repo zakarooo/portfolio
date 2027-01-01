@@ -12,7 +12,7 @@ export const site = {
   seo: {
     title: "Basr Hicham — AI Product Builder | Concepteur de solutions IA",
     description:
-      "Basr Hicham, AI Product Builder : conception et développement d’applications IA, d’agents intelligents et de produits full-stack, de l’idée à la mise en production.",
+      "Basr Hicham, AI Product Builder : applications IA, agents intelligents et produits full-stack, de l’idée à la mise en production.",
     keywords: [
       "Basr Hicham",
       "AI Product Builder",

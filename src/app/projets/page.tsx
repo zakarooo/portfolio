@@ -11,7 +11,7 @@ const { projectsPage, projects, site } = content;
 export const metadata: Metadata = {
   title: "Projets & réalisations — IA, SaaS, data, MCP",
   description:
-    "Projets de Basr Hicham : Student Up, DroitSéjour, Météo Orpin, ECU Master Lab, Immobilier Éco-Report, Smart Bien Maroc, MIHOB et Vision Field Control. Fiches détaillées, architectures, résultats vérifiables et limites.",
+    "Projets de Basr Hicham : Student Up, DroitSéjour, Météo Orpin, ECU Master Lab, Immobilier Éco Report, Vision Field Control. Fiches, architectures et résultats.",
   alternates: { canonical: "/projets" },
 };
 

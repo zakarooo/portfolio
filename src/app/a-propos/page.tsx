@@ -12,7 +12,7 @@ const { site, about } = content;
 export const metadata: Metadata = {
   title: "À propos — De l’image au système intelligent",
   description:
-    "Parcours de Basr Hicham : logiciels de gestion, infographie, réalisation audiovisuelle avec Zak Prod, puis conception de produits IA et full-stack. Formation, expériences, certifications et CV.",
+    "Parcours de Basr Hicham : logiciels de gestion, infographie, audiovisuel avec Zak Prod, puis produits IA et full-stack. Expériences, certifications et CV.",
   alternates: { canonical: "/a-propos" },
 };
 
