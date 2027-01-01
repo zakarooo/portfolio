@@ -13,6 +13,8 @@ export const projects: Project[] = [
     tagline: "Les maths deviennent une aventure. La vérité, elle, reste côté serveur.",
     summary:
       "Plateforme éducative de mathématiques du CP à la 3e : moteur déterministe, tuteur IA Mastra dont les réponses sont vérifiées par le serveur, parcours adaptatif et espaces parent / enseignant.",
+    seoDescription:
+      "Student Up : plateforme de maths du CP à la 3e avec moteur déterministe, tuteur IA Mastra vérifié côté serveur et parcours adaptatif.",
     role: "Conception produit, architecture, développement full-stack, agents IA, qualité et mise en production",
     featured: true,
     visual: {

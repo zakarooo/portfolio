@@ -47,6 +47,8 @@ export interface Project {
   maturity: string;
   tagline: string;
   summary: string;
+  /** Meta description dédiée (≤ 160 caractères) si le résumé dépasse la limite SEO. */
+  seoDescription?: string;
   role: string;
   featured: boolean;
   visual: ProjectVisual;

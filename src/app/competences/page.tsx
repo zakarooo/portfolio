@@ -22,7 +22,7 @@ const { skillsPage, skillGroups } = content;
 export const metadata: Metadata = {
   title: "Compétences — IA, Full-Stack, données, audiovisuel",
   description:
-    "Compétences de Basr Hicham en IA et agents (Mastra, RAG, MCP), développement full-stack (Next.js, TypeScript, FastAPI), PostgreSQL/PostGIS, qualité, sécurité, audiovisuel et conception pédagogique.",
+    "Compétences de Basr Hicham : IA et agents (Mastra, RAG, MCP), full-stack (Next.js, TypeScript, FastAPI), PostgreSQL, qualité, sécurité et audiovisuel.",
   alternates: { canonical: "/competences" },
 };
 

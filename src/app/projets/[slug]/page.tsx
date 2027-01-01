@@ -36,13 +36,14 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
   const project = projects.find((item) => item.slug === params.slug);
   if (!project) return { title: "Projet introuvable" };
 
+  const description = project.seoDescription ?? project.summary;
   return {
     title: `${project.name} — ${project.category}`,
-    description: project.summary,
+    description,
     alternates: { canonical: `/projets/${project.slug}` },
     openGraph: {
       title: `${project.name} — ${project.category} | Basr Hicham`,
-      description: project.summary,
+      description,
       url: `/projets/${project.slug}`,
       images: project.visual.src ? [{ url: project.visual.src, alt: project.visual.alt }] : undefined,
     },

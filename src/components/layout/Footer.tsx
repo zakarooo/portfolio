@@ -22,7 +22,7 @@ export default function Footer() {
                 <span className="block h-full w-full overflow-hidden rounded-[10px] border border-white/20 bg-white/[0.03]">
                   <Image
                     src="/images/logo/hicham-basr-portrait.webp"
-                    alt=""
+                    alt="Portrait de Hicham Basr"
                     width={90}
                     height={120}
                     className="h-full w-full object-cover"
